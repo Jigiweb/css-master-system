@@ -1,0 +1,3451 @@
+/* ==================================================
+  01- GLOBAL FIXES
+================================================== */
+
+
+/* 01.01 - Define global z-index layer system for consistent stacking order across the site */
+:root {
+  --z-base: 1;
+  --z-content: 10;
+  --z-decor: 50;
+
+  --z-header: 1000;
+  --z-overlay: 2000;
+  --z-modal: 3000;
+
+  --z-floating: 4000;
+}
+
+/* 01.02 - Apply global background gradient to the entire site (html, body, and main container) */
+html,
+body,
+#main-container {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 01.03 - Improve performance and rendering of cover block background images using GPU acceleration */
+.wp-block-cover__image-background {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 01.04 - Force sticky header container to remain transparent */
+.ct-sticky-container {
+  background: transparent !important;
+}
+
+/* 01.05 - Prevent unwanted word breaking and improve multi-line heading balance across all headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+
+  /* Modern browsers – improves multi-line balance */
+  text-wrap: balance;
+}
+
+/* 01.06 - Remove default vertical margins from Gutenberg Group and Cover blocks */
+.wp-block-group,
+.wp-block-cover {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* 01.07 - Remove extra spacing at the bottom of the final block before the footer */
+main .wp-block-group:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 01.08 - Remove bottom margin from the last inner element of the final block */
+main .wp-block-group:last-child > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 01.09 - Hide elements with the .hide-on-mobile class on mobile devices */
+@media (max-width:768px) {
+  .hide-on-mobile { display:none!important; }
+ 
+}
+
+/* 01.10 - Hide elements with the .hide-on-desktop class on desktop devices */
+@media (min-width: 782px) {
+  .hide-on-desktop {
+    display: none !important;
+  }
+}
+
+/* 01.11 - Hide Complianz consent management button on mobile devices */
+@media (max-width: 768px) {
+  .cmplz-manage-consent,
+  .cmplz-manage-consent-button {
+    display: none !important;
+  }
+}
+
+/* 01.12 - Remove column gaps and bottom margins for columns inside .no-mobile-column-gap on mobile */
+@media (max-width: 781px) {
+
+  .no-mobile-column-gap .wp-block-columns {
+    gap: 0 !important;
+  }
+
+  .no-mobile-column-gap .wp-block-column {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 01.13 - Remove vertical spacing between stacked columns in support plan CTA bullet layout on mobile */
+@media (max-width: 781px) {
+
+  .support-plan-cta-bullets .wp-block-column {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 01.14 - Force grid layouts in dark sections to a single column on mobile devices */
+@media (max-width: 781px) {
+  .section-dark .wp-block-group.is-layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 01.15 -CODE REMOVED */
+
+
+/* 01.16 - Adjust header padding on mobile for better alignment and spacing */
+@media (max-width: 768px) {
+  header#header .ct-container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+}
+
+/* 01.17 - Set default horizontal padding for header container on desktop */
+header#header .ct-container {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* 01.18 - Define responsive font size and line height for blog H1 headings */
+body.single-post h1 {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+/* 01.19 - Define responsive font size and line height for blog H2 headings */
+body.single-post h2 {
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+/* 01.20 - Define responsive font size and line height for blog H3 headings */
+body.single-post h3 {
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  line-height: 1.25;
+}
+
+/* 01.21 - Define responsive font size and line height for blog H4 headings */
+body.single-post h4 {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  line-height: 1.3;
+}
+
+/* 01.22 - Define fixed dimensions for inline SVG logo to prevent layout shift (CLS) */
+.logo-svg-inline {
+  display: block;
+  width: 160px;
+  height: 40px;
+}
+
+/* 01.23 - Add top padding to first blog content block to offset removed theme hero */
+body.single-post .entry-content > .wp-block-group:first-of-type {
+  padding-top: 160px;
+}
+
+
+/* ==================================================
+  02 - GLOBAL MOTIONS AND EFFECTS
+================================================== */
+
+/* 02.01 - Create mobile hero image container with clipping for overlay effects */
+.hero-image-fade-mobile {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 02.02 - Add background image layer using pseudo-element for mobile hero */
+.hero-image-fade-mobile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-image: inherit;
+}
+
+/* 02.03 - Add gradient overlay layer on top of mobile hero image for fade effect */
+.hero-image-fade-mobile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    linear-gradient(to right, 
+      #244542 0%, 
+      rgba(36, 69, 66, 0.98) 30%, 
+      rgba(36, 69, 66, 0.7) 50%, 
+      rgba(36, 69, 66, 0.35) 65%, 
+      rgba(36, 69, 66, 0.1) 75%, 
+      rgba(36, 69, 66, 0) 85%
+    ),
+    linear-gradient(to bottom,
+      rgba(36, 69, 66, 0.85) 0%,
+      rgba(36, 69, 66, 0.35) 25%,
+      rgba(36, 69, 66, 0.1) 40%,
+      rgba(36, 69, 66, 0) 55%
+    );
+}
+
+/* 02.04 - Ensure all child content sits above hero image and overlay layers */
+.hero-image-fade-mobile > * {
+  position: relative;
+  z-index: 3;
+}
+
+
+/* 02.05 - Create desktop hero image container with clipping for overlay effects */
+.hero-image-fade-desktop {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 02.06 - Add background image layer using pseudo-element for desktop hero */
+.hero-image-fade-desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: 75% center;
+  background-repeat: no-repeat;
+  background-image: inherit;
+}
+
+/* 02.07 - Add gradient overlay layer on top of desktop hero image for fade effect */
+.hero-image-fade-desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    linear-gradient(to right, 
+      #244542 0%, 
+      rgba(36, 69, 66, 0.92) 18%, 
+      rgba(36, 69, 66, 0.75) 35%, 
+      rgba(36, 69, 66, 0.5) 50%, 
+      rgba(36, 69, 66, 0.25) 65%, 
+      rgba(36, 69, 66, 0.08) 78%, 
+      rgba(36, 69, 66, 0) 88%
+    ),
+    linear-gradient(to bottom,
+      rgba(36, 69, 66, 0.85) 0%,
+      rgba(36, 69, 66, 0.7) 20%,
+      rgba(36, 69, 66, 0.45) 40%,
+      rgba(36, 69, 66, 0.2) 60%,
+      rgba(36, 69, 66, 0.05) 75%,
+      rgba(36, 69, 66, 0) 90%
+    );
+}
+
+/* 02.08 - Ensure desktop hero inner content sits above image and overlay layers */
+.hero-image-fade-desktop .wp-block-group {
+  position: relative;
+  z-index: 3;
+}
+
+/* 02.09 - Apply transform and shadow transition to overlay cards for smooth interaction */
+.image-overlay-card {
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* 02.10 - Apply opacity transition to overlay card pseudo-element */
+.image-overlay-card::after {
+  transition: opacity 0.35s ease;
+}
+
+/* 02.11 - Apply opacity transition to hover label inside overlay cards */
+.image-overlay-card .image-hover-label {
+  transition: opacity 0.3s ease;
+}
+
+/* 02.12 - Apply transform and filter transitions to images inside overlay cards */
+.image-overlay-card .wp-block-image img {
+  transition: transform 0.6s ease, filter 0.35s ease;
+}
+
+/* 02.13 - Set initial hidden state and transition for slide-in animations */
+.animate-slide-in-left,
+.animate-slide-in-right {
+  opacity: 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.14 - Define visible state for slide-in animations */
+.animate-slide-in-left.is-visible,
+.animate-slide-in-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 02.15 - Set initial left and right offset positions for slide-in animations */
+.animate-slide-in-left { transform: translateX(-24px); }
+.animate-slide-in-right { transform: translateX(24px); }
+
+/* 02.16 - Initialize H2 elements to slide in from the left within animated sections */
+.animate-section h2 {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.17 - Initialize H3, H4, and paragraph elements to slide up within animated sections */
+.animate-section h3,
+.animate-section h4,
+.animate-section p {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.18 - Define active state for scroll-triggered animations */
+.animate-section .animate-in {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* 02.19 - Apply subtle scale and border colour change on button hover for interaction feedback */
+.button-hover-scale:hover {
+  transform: scale(1.04);
+  border-color: var(--wp--preset--color--palette-3);
+}
+
+
+/* ==================================================
+  03 - GLOBAL LAYOUT AND STRUCTURE
+================================================== */
+
+/* 03.01 - Style map container with rounded corners, clipping, and minimum height to prevent layout shift */
+.map-container,
+.map-container > .wp-block-group__inner-container {
+  border-radius: 10px;
+  overflow: hidden;
+
+  /* Prevent layout shift on load */
+  min-height: 300px;
+}
+
+/* 03.02 - Define responsive typography for H2 headings */
+h2 {
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.2;
+}
+
+/* 03.03 - Define responsive typography for H3 headings */
+h3 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.25;
+}
+
+/* 03.04 - Define responsive typography for H4 headings */
+h4 {
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  line-height: 1.3;
+}
+
+/* 03.05 - Define responsive typography for H5 headings */
+h5 {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.35;
+}
+
+/* 03.06 - Define responsive typography for H6 headings */
+h6 {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.4;
+}
+
+/* 03.07 - Define light section background gradient and base text colour */
+.section-light {
+position: relative;
+background: linear-gradient(
+90deg,
+#f4f5f6 0%,
+#eceeef 50%,
+#e3e6e8 100%
+);
+
+color: var(--theme-palette-color-3);
+}
+
+/* 03.08 - Define dark section background gradient and base text colour */
+.section-dark {
+position: relative;
+background: linear-gradient(
+90deg,
+#1b3835 0%,
+#244542 50%,
+#274c48 100%
+);
+
+/* Text colour base */
+color: var(--theme-palette-color-4);
+}
+
+/* 03.09 - Ensure all common text elements inherit colour inside light and dark sections */
+.section-light :where(
+h1, h2, h3, h4, h5, h6,
+p,
+strong,
+em,
+span,
+small,
+label
+),
+.section-dark :where(
+h1, h2, h3, h4, h5, h6,
+p,
+strong,
+em,
+span,
+small,
+label
+) {
+color: inherit;
+}
+
+/* 03.10 - Ensure list items inherit section text colour in light and dark sections */
+.section-light .entry-content li,
+.section-light .wp-block-group li,
+.section-dark .entry-content li,
+.section-dark .wp-block-group li {
+color: inherit;
+}
+
+/* 03.11 - Define styling for dark card variant including gradient, padding, and text colour */
+.section-dark-card {
+background: linear-gradient(
+90deg,
+#274c48 0%,
+#244542 50%,
+#1b3835 100%
+);
+border-radius: 10px;
+padding: 30px;
+color: var(--theme-palette-color-4);
+}
+
+/* 03.12 - Define styling for light card variant with gradient, padding, and subtle shadow */
+.section-light-card {
+background: linear-gradient(
+270deg,
+#f4f5f6 0%,
+#eceeef 50%,
+#e3e6e8 100%
+);
+
+border-radius: 10px;
+padding: 30px;
+
+color: var(--theme-palette-color-3);
+
+/* VERY subtle separation only */
+box-shadow:
+  0 0 60px rgba(255, 255, 255, 0.28),
+  0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 03.13 - Ensure text inside light cards uses correct colour */
+.section-light-card :where(
+  h1, h2, h3, h4, h5, h6,
+  p
+) {
+  color: var(--theme-palette-color-3);
+}
+
+/* 03.14 - Constrain inner content width and apply consistent horizontal padding for full-width sections */
+.wp-block-group.alignfull > .wp-block-group,
+.wp-block-cover.alignfull > .wp-block-cover__inner-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 30px;
+  padding-right: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 03.15 - Maintain consistent horizontal padding for full-width sections on mobile */
+@media (max-width: 768px) {
+  .wp-block-group.alignfull > .wp-block-group,
+  .wp-block-cover.alignfull > .wp-block-cover__inner-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* 03.16 - Convert hero columns into grid layout on desktop */
+@media (min-width: 769px) {
+  .hero-section > .wp-block-columns {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+/* 03.17 - Ensure hero section uses full width on mobile by removing constraints */
+@media (max-width: 768px) {
+  .hero-section.is-layout-constrained {
+    max-width: 100% !important;
+  }
+
+  .hero-section.is-layout-constrained > .wp-block-group {
+    max-width: 100% !important;
+  }
+}
+
+/* 03.18 - Remove horizontal padding from constrained hero section */
+.hero-section.is-layout-constrained {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 03.19 - Apply consistent inner padding to hero section content */
+.hero-section > .wp-block-group {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 03.20 - Remove default padding from constrained header layout */
+header .is-layout-constrained {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 03.21 - Apply consistent inner padding to header group container */
+header .wp-block-group {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 03.22 - Set hero minimum height using small viewport height units where supported */
+@supports (height: 100svh) {
+  .hero.wp-block-cover {
+    min-height: clamp(60svh, 68svh, 75svh);
+  }
+}
+
+/* 03.23 - Define next section layer with higher stacking context and white background */
+.section-next {
+  position: relative;
+  z-index: 5;
+  background: #fff;
+}
+
+/* 03.24 - Create responsive grid layout for post templates */
+.wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+}
+
+/* 03.25 - Ensure each post item stretches to full height using flex */
+.wp-block-post-template > li.wp-block-post {
+  display: flex;
+  height: 100%;
+}
+
+/* 03.26 - REMOVED CODE */
+
+
+/* 03.27 - REMOVED CODE */
+
+
+/* 03.28 - REMOVED CODE */
+
+
+/* 03.29 - REMOVED CODE */
+
+
+/* 03.30 - Reverse column order on mobile for specific layouts */
+@media (max-width: 768px) {
+  .mobile-reverse-columns.wp-block-columns > .wp-block-column:first-child {
+    order: 2;
+  }
+
+  .mobile-reverse-columns.wp-block-columns > .wp-block-column:last-child {
+    order: 1;
+  }
+}
+
+/* 03.31 - Apply horizontal offset to content on desktop */
+@media (min-width: 782px) {
+  .content-offset-right {
+    transform: translateX(40px);
+  }
+}
+
+/* 03.32 - Align heading and icon horizontally with spacing */
+.heading-with-icon h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 03.33 - Convert columns into ordered vertical list on mobile */
+@media (max-width: 768px) {
+
+  .stacked-content-list .wp-block-columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stacked-content-list .wp-block-columns > .wp-block-column {
+    display: contents;
+  }
+
+  .stacked-content-list .order-1 { order: 1; }
+  .stacked-content-list .order-2 { order: 2; }
+  .stacked-content-list .order-3 { order: 3; }
+  .stacked-content-list .order-4 { order: 4; }
+
+}
+
+/* 03.34 - Force full-width layout for blog content sections */
+body.single-post .entry-content > .wp-block-group {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 30px 40px;
+  box-sizing: border-box;
+}
+
+/* 03.35 - Constrain inner content width within full-width blog sections */
+body.single-post .entry-content > .wp-block-group > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 03.36 - Ensure hero inner content sits above background layers */
+.hero .wp-block-cover__inner-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 03.37 - Allow hero cover block to display overflowing elements */
+.hero.wp-block-cover {
+  position: relative;
+  overflow: visible;
+}
+
+/* 03.38 - Ensure cover blocks clip overflowing content by default */
+.wp-block-cover {
+  overflow: hidden;
+}
+
+/* 03.39 - Define layered visual section container with visible overflow */
+.section-visual-layered{
+position:relative;
+overflow:visible;
+}
+
+/* 03.40 - Create absolute positioned visual layer inside section */
+.section-visual-layered .section-visual-layer{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+}
+
+/* 03.41 - Ensure main content sits above visual layer */
+.section-visual-layered h1,
+.section-visual-layered p,
+.section-visual-layered .wp-block-buttons{
+position:relative;
+z-index:2;
+}
+
+/* 03.42 - Define inner content container with relative positioning */
+.section-content-inner{
+position:relative;
+}
+
+/* 03.43 - Position header as absolute overlay across full width */
+.header-overlay-absolute {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+/* 03.44 - Define fullscreen overlay panel for modals or content overlays */
+.overlay-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* 03.45 - Style inner content container of overlay panel */
+.overlay-content-container {
+  background: var(--wp--preset--color--palette-1);
+  border-radius: 18px;
+  max-width: 900px;
+  width: 90%;
+  padding: 40px;
+}
+
+/* 03.46 - Add subtle divider line at top of header */
+.header-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 03.47 - Create curved top visual effect for sections using pseudo-element */
+.curve-top {
+  position: relative;
+
+  height: 0;
+
+  z-index: 3;
+}
+
+/* 03.48 - Render curved gradient shape above section using clip-path */
+.curve-top::before {
+  content: "";
+  position: absolute;
+
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 200px;
+
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+
+  clip-path: ellipse(70% 100% at 50% 100%);
+}
+
+/* 03.49 - Raise section above previous content using stacking context */
+.section-overlap {
+  position: relative;
+  z-index: 5;
+}
+
+/* 03.50 Content divider SVG */
+
+.content-divider-top::before {
+  content: "";
+  display: block;
+
+  width: clamp(220px, 22vw, 320px);
+  height: 40px;
+
+  margin: 5px auto 30px;
+
+  background-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/Bee-Divider.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  opacity: 0.85;
+
+  filter: brightness(0) saturate(100%) invert(64%) sepia(46%) saturate(530%) hue-rotate(2deg) brightness(94%) contrast(92%);
+}
+/* 03.51 - Equal height system (FORCED OVERRIDE – system owner) */
+.equal-height-columns.wp-block-columns {
+  align-items: stretch !important;
+}
+
+.equal-height-columns.wp-block-columns > .wp-block-column {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Force card containers to stretch */
+.equal-height-columns .card-flip-large {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+
+/* Force front face to fill available height */
+.equal-height-columns .card-flip-large-front {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 !important;
+}
+
+/* Push image to bottom */
+.equal-height-columns .card-flip-large-front .wp-block-image {
+  margin-top: auto !important;
+}
+
+/* 03.52 - Equal height (for columns with direct content, no inner Group wrappers)
+   Use this on the Columns block when content sits directly inside each column.
+   Do not use this for card systems with front/back inner Groups. */
+.equal-height.wp-block-columns {
+  align-items: stretch;
+}
+
+.equal-height.wp-block-columns > .wp-block-column {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.equal-height.wp-block-columns > .wp-block-column > .wp-block-image {
+  margin-top: auto;
+}
+
+/* ==================================================
+  04 - JAVASCRIPT FEATURES
+================================================== */
+
+/* 04.01 - Create full-screen modal overlay with centered content and dark background */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 42, 71, 0.85);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 04.02 - Hide modal overlay when inactive */
+.modal-overlay.is-hidden {
+  display: none;
+}
+
+/* 04.03 - Ensure modal images scale correctly and display as block elements */
+.modal-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 04.04 - Style modal content container with sizing, scrolling, padding, and animation */
+.modal-content {
+  background: #f5f5f7;
+  width: min(1200px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 32px;
+  position: relative;
+  animation: overlayFadeIn 0.35s ease-out;
+}
+
+/* 04.05 - Apply drop shadow and rounded corners to images inside modal overlay */
+.modal-overlay .modal-image img {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+/* 04.06 - Style modal title text */
+.modal-overlay .modal-title {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+/* 04.07 - Style primary modal body text */
+.modal-overlay .modal-text-primary {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 22px;
+}
+
+/* 04.08 - Style secondary and tertiary modal text */
+.modal-overlay .modal-text-secondary,
+.modal-overlay .modal-text-tertiary {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* 04.09 - Define specific sizing for modal title when using H3 */
+.modal-overlay h3.modal-title {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+/* 04.10 - Style modal subheadings (H4 elements) */
+.modal-overlay h4 {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+/* 04.11 - Adjust modal layout and spacing for mobile devices */
+@media (max-width: 768px) {
+
+  .modal-content {
+    padding: 24px 20px;
+  }
+
+  .modal-content .wp-block-columns {
+    flex-direction: column;
+  }
+
+  .modal-image {
+    margin-bottom: 20px;
+  }
+
+  /* 04.12 - Toggle flip card visibility states when active on mobile */
+  .flip-card.is-active .flip-card-front {
+  opacity: 0;
+}
+
+.flip-card.is-active .flip-card-back {
+  opacity: 1;
+}
+}
+
+/* 04.13 - Define desktop bee scroll animation path */
+@keyframes bee-scroll-flight {
+
+  0% {
+    transform: translate(-150px, -20%);
+  }
+
+  25% {
+    transform: translate(-550px, calc(-20% - 40px));
+  }
+
+  50% {
+    transform: translate(-950px, calc(-20% - 80px));
+  }
+
+  75% {
+    transform: translate(-1150px, calc(-20% - 40px));
+  }
+
+  100% {
+    transform: translate(-1150px, -20%);
+  }
+
+}
+
+/* 04.14 - Define alternative bee scroll animation path for mobile devices */
+@media (max-width: 768px) {
+
+  @keyframes bee-scroll-flight {
+
+    0% {
+      transform: translate(200px, -90%);
+    }
+
+    60% {
+      transform: translate(-180px, -90%);
+    }
+
+    100% {
+      transform: translate(-180px, -90%);
+    }
+
+  }
+
+}
+
+/* 04.15 - Animate SVG illustration drawing effect */
+@keyframes drawIllustration{
+to{
+stroke-dashoffset:0;
+}
+}
+
+/* 04.16 - Fade in hero title animation */
+@keyframes showHeroTitle{
+to{
+opacity:1;
+}
+}
+
+/* 04.17 - Fade illustration stroke opacity over time */
+@keyframes fadeIllustration{
+0%{
+stroke-opacity:1;
+}
+
+100%{
+stroke-opacity:0.15;
+}
+}
+
+/* 04.18 - Define container for rotating or dynamic headline words */
+.rotating-word {
+  display: inline-block;
+  position: relative;
+}
+
+/* 04.19 - Apply highlight colour to dynamic or emphasised text */
+.highlight-text {
+  color: var(--wp--preset--color--palette-1);
+}
+
+
+/* ==================================================
+  05 - HEADER
+================================================== */
+
+/* 05.01 - Set default and active header menu link colour */
+header#header .ct-menu-link,
+header#header .current-menu-item > .ct-menu-link,
+header#header .current_page_item > .ct-menu-link,
+header#header .current-menu-ancestor > .ct-menu-link {
+color: #C6A75E !important;
+}
+
+/* 05.02 - Change header menu link colour on hover and focus */
+header#header .ct-menu-link:hover,
+header#header .ct-menu-link:focus {
+color: #3FA7FF !important;
+}
+
+/* 05.03 - Apply default gradient background to header when not in panel/open state */
+body:not(.ct-panel-open) header#header.ct-header {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 05.04 - Make header transparent and overlay content on homepage and standard pages */
+body.home:not(.ct-panel-open) header#header.ct-header,
+body.page:not(.ct-panel-open) header#header.ct-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: var(--z-header);
+  background: transparent !important;
+}
+
+/* 05.05 - Align hero H1 heading to the left with no horizontal margins */
+.hero h1.wp-block-heading {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* 05.06 - Add decorative logo divider at top of mobile off-canvas menu */
+#offcanvas.ct-panel.ct-header::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 140px;
+  height: 55px;
+
+  background-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/cropped-BB-Logo-No-Background-PNG.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  filter: none;
+}
+
+/* 05.07 - Position and scale the mobile menu close button */
+#offcanvas.ct-panel.ct-header .ct-toggle-close {
+  top: 25px;
+  right: 10px;
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+
+/* 05.08 - Add spacing at the top of mobile menu content area */
+#offcanvas.ct-panel.ct-header .ct-panel-content {
+  padding-top: 30px;
+}
+
+/* 05.09 - Apply gradient background to mobile off-canvas menu */
+#offcanvas.ct-panel.ct-header {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  ) !important;
+}
+
+/* 05.10 - Hide blog post meta information on single post pages */
+body.single-post .ct-post-meta,
+body.single-post .entry-meta {
+  display: none;
+}
+
+
+/* ==================================================
+  06 - HERO
+================================================== */
+
+/* 06.01 - Define hero content heading typography and enforce consistent spacing and wrapping */
+.hero-content .wp-block-heading {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+
+  /* FORCE spacing */
+  line-height: 1.22 !important;
+
+  letter-spacing: -0.02em;
+
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* 06.02 - Define global hero H1 typography across all pages */
+.hero-section h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* 06.03 - Configure homepage layout to vertically center hero content */
+body.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+}
+
+/* 06.04 - Structure hero content container with vertical alignment and width constraint */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 520px;
+}
+
+/* 06.05 - Define stacked mobile hero layout with spacing */
+.hero-mobile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* 06.06 - Add spacing above hero buttons in mobile layout */
+.hero-mobile .wp-block-buttons {
+  margin-top: 30px;
+}
+
+/* 06.07 - Adjust hero content layout and width for mobile devices */
+@media (max-width: 768px) {
+  .hero-content {
+    max-width: 100% !important;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .hero-content p {
+    max-width: 100%;
+  }
+}
+
+/* 06.08 - Define hero image panel container with clipping and layout settings */
+body.home .hero-section .hero-image,
+.hero-section .hero-image {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  clip-path: url(#hero-curve);
+}
+
+/* 06.09 - Set stacking context for hero image panel */
+.hero-section .hero-image {
+  z-index: 1;
+}
+
+/* 06.10 - Override hero image clipping and styling for mobile devices */
+@media (max-width: 768px) {
+  .hero-section .hero-image {
+    clip-path: ellipse(140% 80px at 50% 0%) !important;
+    -webkit-clip-path: ellipse(140% 80px at 50% 0%) !important;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    border-radius: 0 !important;
+  }
+}
+
+/* 06.11 - Remove default Gutenberg spacing from hero image figure container */
+body.home .hero-section .hero-image figure,
+.hero-section .hero-image figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 06.12 - Ensure hero images fully cover container with proper scaling */
+body.home .hero-section .hero-image img,
+.hero-section .hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 06.13 - Apply top border radius to hero images */
+.hero-image img {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* 06.14 - Adjust background image positioning for cover blocks on mobile */
+@media (max-width: 768px) {
+  .wp-block-cover__image-background {
+    object-position: 60% center;
+  }
+}
+
+/* 06.15 - Remove spacing and layout from Blocksy post hero elements */
+body.single-post .ct-post-title,
+body.single-post .ct-post-header,
+body.single-post .entry-header {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+/* 06.16 - Remove spacing from all child elements within Blocksy post hero */
+body.single-post .ct-post-title *,
+body.single-post .ct-post-header * {
+  margin: 0;
+  padding: 0;
+}
+
+/* 06.17 - Hide Blocksy hero section entirely on mobile for single posts */
+@media (max-width: 768px) {
+
+  body.single-post .hero-section {
+    display: none;
+  }
+
+}
+
+/* 06.18 - Hide Blocksy hero section entirely on desktop for single posts */
+@media (min-width: 769px) {
+
+  body.single-post .hero-section {
+    display: none !important;
+  }
+
+}
+
+/* 06.19 - Add curved bottom edge visual to hero cover block */
+.hero.wp-block-cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 100%;
+  height: 24px;
+  background: #244542;
+  border-bottom-left-radius: 50% 12px;
+  border-bottom-right-radius: 50% 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 06.20 - Style separator within hero section using gradient line */
+.hero-section .wp-block-separator {
+  border: none !important;
+  height: 2px;
+  width: 100%;
+
+  background: linear-gradient(
+  to right,
+  rgba(200,162,74,0.9) 0%,
+  rgba(200,162,74,0.5) 40%,
+  rgba(200,162,74,0.15) 70%,
+  rgba(200,162,74,0) 100%
+) !important;
+
+  opacity: 0.85;
+}
+
+/* 06.21 - Position decorative rotating image element within hero */
+.hero-decorative-rotating {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* 06.22 - Apply continuous rotation animation to decorative hero image */
+.hero-decorative-rotating img {
+  width: 100%;
+  height: auto;
+  animation: decorative-rotate 60s linear infinite;
+}
+
+/* 06.23 - Define rotation animation for decorative hero element */
+@keyframes decorative-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ==================================================
+  07 - FAQS
+================================================== */
+
+/* =========================================
+   BASE FAQ STRUCTURE (ACCORDION BLOCK)
+========================================= */
+
+/* 07.01 - Style FAQ accordion heading toggle with font size, weight, and padding */
+.faq-section .wp-block-accordion-heading__toggle {
+  font-size: 1.2rem;
+  font-weight: 500;
+  padding: 20px 30px;
+}
+
+/* 07.02 - Define padding for FAQ accordion panel content */
+.faq-section .wp-block-accordion-panel {
+  padding: 10px 30px 25px 30px;
+}
+
+/* 07.03 - Reset paragraph margins inside FAQ accordion panels */
+.faq-section .wp-block-accordion-panel p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+
+/* =========================================
+   COLOUR SYSTEM (SECTION-AWARE)
+========================================= */
+
+/* 07.04 - Apply text colour for FAQ headings and content inside light sections */
+.section-light .faq-section .wp-block-accordion-heading__toggle,
+.section-light .faq-section .wp-block-accordion-panel p {
+  color: var(--theme-palette-color-3);
+}
+
+/* 07.05 - Apply text colour for FAQ headings and content inside dark sections */
+.section-dark .faq-section .wp-block-accordion-heading__toggle,
+.section-dark .faq-section .wp-block-accordion-panel p {
+  color: var(--theme-palette-color-4);
+}
+
+
+/* =========================================
+   DIVIDER LINES (SECTION-AWARE)
+========================================= */
+
+/* 07.06 - Add subtle divider line below FAQ headings in light sections */
+.section-light .faq-section .wp-block-accordion-heading__toggle {
+  border-bottom: 1px solid rgba(36, 69, 66, 0.15);
+}
+
+/* 07.07 - Add subtle divider line below FAQ headings in dark sections */
+.section-dark .faq-section .wp-block-accordion-heading__toggle {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================================
+   TOGGLE ICON
+========================================= */
+
+/* 07.08 - Style FAQ accordion toggle icon with size, alignment, and visual weight */
+.faq-section .wp-block-accordion-heading__toggle-icon {
+  color: var(--theme-palette-color-2);
+
+  font-size: 1.6rem;
+  line-height: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  text-shadow:
+    0 0 0 currentColor,
+    1px 0 currentColor,
+    -1px 0 currentColor,
+    0 1px currentColor,
+    0 -1px currentColor,
+    1px 1px currentColor,
+    -1px -1px currentColor;
+}
+
+
+/* ==================================================
+   DETAILS / SUMMARY FAQ SYSTEM
+   (SECONDARY / FALLBACK SYSTEM)
+================================================== */
+
+/* 07.09 - Style clickable FAQ question row for details/summary implementation */
+.faq-section details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 0 18px;
+}
+
+/* 07.10 - Remove default summary marker in WebKit browsers */
+.faq-section details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 07.11 - Remove default summary marker in other browsers */
+.faq-section details summary::marker {
+  content: "";
+}
+
+/* 07.12 - Add custom chevron indicator before FAQ summary text */
+.faq-section details summary::before {
+  content: "›";
+  display: inline-block;
+  margin-right: 12px;
+
+  color: var(--wp--preset--color--palette-3);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+
+  transform: rotate(0deg);
+  transition: transform 0.25s ease;
+}
+
+/* 07.13 - Rotate chevron indicator when FAQ item is expanded */
+.faq-section details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+/* 07.14 - Add spacing between individual FAQ items */
+.faq-section details {
+  margin-bottom: 12px;
+}
+
+/* ==================================================
+  08 - FOOTER
+================================================== */
+
+/* 08.01 - Set default and active link colours for footer navigation links */
+.ct-footer .ct-menu-link,
+.ct-footer .widget-menu a,
+.ct-footer .current-menu-item > a,
+.ct-footer .current_page_item > a,
+.ct-footer .current-menu-ancestor > a {
+  color: var(--theme-palette-color-2);
+}
+
+/* 08.02 - Normalize footer menu link font weight and remove underline */
+.ct-footer .widget_nav_menu .widget-menu a {
+  font-weight: 400 !important;
+  text-decoration: none;
+}
+
+/* 08.03 - Change footer link colour on hover */
+.ct-footer .widget-menu a:hover,
+.ct-footer .footer-menu-inline .ct-menu-link:hover {
+  color: var(--theme-palette-color-7);
+}
+
+/* 08.04 - Apply gradient background and positioning to footer containers */
+footer#footer,
+.ct-footer {
+  position: relative;
+
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 08.05 - Add subtle top divider line to footer using pseudo-element */
+footer#footer::before,
+.ct-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+
+  background-image: linear-gradient(
+    to right,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0.5),
+    rgba(255,255,255,0)
+  );
+}
+
+/* 08.06 - Ensure inner footer rows use consistent gradient background */
+.ct-footer [data-row],
+.ct-footer-inner {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 08.07 - Create fixed floating back button with circular styling and positioning */
+.float-back-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #244542;
+  border: 2px solid #C6A75E;
+
+  color: #C6A75E;
+
+  z-index: 9999;
+
+  text-decoration: none;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 08.07 - Create fixed floating back button with circular styling and positioning */
+.float-back-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #244542;
+  border: 2px solid #C6A75E;
+
+  color: #C6A75E;
+
+  z-index: 9999;
+
+  text-decoration: none;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 08.08 WhatsApp float button
+ */
+
+.floating-action-button {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+
+  width: 56px;
+  height: 56px;
+
+  background: #25D366;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: var(--z-floating);
+
+  top: auto;
+}
+
+
+/* ==================================================
+  09 - BUTTONS AND LINKS
+================================================== */
+
+/* 09.01 - Configure button container spacing and allow wrapping of buttons */
+.wp-block-buttons {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* 09.02 - Prevent individual buttons from stretching within the container */
+.wp-block-buttons .wp-block-button {
+  flex: 0 0 auto;
+}
+
+/* 09.03 - Define primary button layout, typography, and gradient styling */
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+
+  width: auto;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+
+  padding: 0.9em 1.4em;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #8C6A2A 0%,
+    #B8963A 30%,
+    #D4AF37 50%,
+    #B8963A 70%,
+    #8C6A2A 100%
+  );
+
+  color: var(--theme-palette-color-1) !important;
+
+  text-decoration: none !important;
+  text-align: center;
+
+  white-space: nowrap;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* 09.04 - Add arrow icon to primary button using pseudo-element */
+.wp-block-button__link::after {
+  content: "➝";
+  font-size: 1.4em;
+  line-height: 1;
+  transform: translateY(1px);
+  transition: transform 0.2s ease;
+}
+
+/* 09.05 - Animate arrow icon movement on button hover */
+.wp-block-button__link:hover::after {
+  transform: translateX(4px) translateY(1px);
+}
+
+/* 09.06 - Define hover state for primary button with gradient reversal and lift effect */
+.wp-block-button__link:hover {
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #B8963A 30%,
+    #8C6A2A 50%,
+    #B8963A 70%,
+    #D4AF37 100%
+  );
+
+  transform: translateY(-1px);
+}
+
+/* 09.07 - Define secondary button style with transparent background and border */
+.wp-block-button.button-secondary .wp-block-button__link {
+  background: transparent;
+  border: 2px solid var(--theme-palette-color-2);
+  color: var(--theme-palette-color-4) !important;
+}
+
+/* 09.08 - Define hover state for secondary button with colour change */
+.wp-block-button.button-secondary .wp-block-button__link:hover {
+  background: transparent;
+  color: var(--theme-palette-color-2) !important;
+}
+
+/* 09.09 - Apply emphasis styling to non-button links within specific sections */
+.link-emphasis a:not(.wp-block-button__link):not(.menu-link) {
+  font-weight: 600;
+}
+
+/* 09.10 - Adjust button border colour on hover within light sections */
+.section-light .button-context-hover:hover {
+  border-color: var(--wp--preset--color--palette-1);
+}
+
+/* 09.11 - Adjust button border colour on hover within dark sections */
+.section-dark .button-context-hover:hover {
+  border-color: var(--wp--preset--color--palette-3);
+}
+
+
+/* ==================================================
+  10 - CARDS
+================================================== */
+
+/* 10.01 - Apply subtle lift shadow effect for dark cards */
+.card-dark-lift {
+box-shadow:
+0 6px 16px rgba(255, 255, 255, 0.06),
+0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 10.02 - Define base container for step cards with clipping and structure */
+.step-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* 10.03 - Set shared layout and spacing for front and back of step cards */
+.step-card-front,
+.step-card-back {
+  padding: 20px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+/* 10.04 - Define front side of step card as default visible layer */
+.step-card-front {
+  position: relative;
+  z-index: 2;
+}
+
+/* 10.05 - Define back side of step card as hidden overlay layer */
+.step-card-back {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 3;
+
+  overflow-y: auto;
+}
+
+/* 10.06 - Add spacing between paragraphs inside back of step card */
+.step-card-back p {
+  margin-top: 10px;
+}
+
+/* 10.07 - Enable flip behaviour on hover for desktop devices */
+@media (hover: hover) and (pointer: fine) {
+
+  .step-card:hover .step-card-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .step-card:hover .step-card-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+}
+
+/* 10.08 - Disable hover-based flip behaviour on touch devices */
+@media (hover: none) and (pointer: coarse) {
+
+  .step-card:not(.is-active):hover .step-card-front {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .step-card:not(.is-active):hover .step-card-back {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+}
+
+/* 10.09 - Activate flip state via class toggle for mobile interaction */
+.step-card.is-active .step-card-front {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.step-card.is-active .step-card-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 10.10 - Add visual close icon on active step card for mobile */
+@media (max-width: 768px) {
+
+  .step-card.is-active .step-card-back::after {
+    content: "×";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    font-size: 22px;
+    line-height: 1;
+
+    color: #C6A75E;
+    opacity: 0.85;
+
+    pointer-events: none;
+  }
+
+}
+
+/* 10.11 - Expand active step card into modal-style layout on mobile */
+@media (max-width: 768px) {
+
+  .step-card.is-active {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(82vw, 480px);
+    max-height: 75vh;
+
+    z-index: var(--z-modal);
+
+    border-radius: 10px;
+    overflow: hidden;
+  }
+}
+
+/* 10.12 - Add backdrop overlay behind active step card on mobile */
+@media (max-width: 768px) {
+
+  .step-card-grid:has(.step-card.is-active)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(36, 69, 66, 0.75);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    z-index: var(--z-overlay);
+  }
+
+}
+
+/* 10.13 - Style front images in step cards with fixed aspect ratio */
+.step-card-front .wp-block-image.image-style-elevated {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin-top: 10px;
+}
+
+/* 10.14 - Ensure step card images fill container correctly */
+.step-card-front .wp-block-image.image-style-elevated img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 10.15 - Apply base styling for mobile square card images */
+.card-image-mobile-square img {
+  border-radius: 10px;
+  display: block;
+}
+
+/* 10.16 - Apply light card shadow styling for images */
+.section-light-card .card-image-mobile-square img {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* 10.17 - Apply dark card border and shadow styling for images */
+.section-dark-card .card-image-mobile-square img {
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.08),
+              0 8px 24px rgba(0,0,0,0.35);
+}
+
+/* 10.18 - Adjust step card heading behaviour for mobile truncation */
+@media (max-width: 768px) {
+
+  .step-card h3 {
+    font-size: clamp(18px, 4vw, 22px);
+    white-space: nowrap;
+    word-break: normal;
+    hyphens: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+}
+
+/* 10.19 - Style custom scrollbar for card back content */
+.step-card-back::-webkit-scrollbar,
+.card-flip-large-back::-webkit-scrollbar {
+  width: 4px;
+}
+
+.step-card-back::-webkit-scrollbar-thumb,
+.card-flip-large-back::-webkit-scrollbar-thumb {
+  background: rgba(198, 167, 94, 0.45);
+  border-radius: 10px;
+}
+
+.step-card-back,
+.card-flip-large-back {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 167, 94, 0.45) transparent;
+}
+
+/* 10.20 - Define base container for large flip cards */
+.card-flip-large {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+}
+
+/* 10.21 - Set shared layout for front and back of large flip cards */
+.card-flip-large-front,
+.card-flip-large-back {
+  padding: 20px;
+  border-radius: 10px;
+  height: 100%;
+}
+
+/* 10.22 - Define front side of large flip card */
+.card-flip-large-front {
+  position: relative;
+  z-index: 2;
+}
+
+/* 10.23 - Define hidden back side of large flip card */
+.card-flip-large-back {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  pointer-events: none;
+
+  display: flex;
+  flex-direction: column;
+
+  z-index: 3;
+
+  overflow-y: auto;
+}
+
+/* 10.24 - Add spacing inside back of large flip card */
+.card-flip-large-back p {
+  margin-top: 10px;
+}
+
+/* 10.25 - Enable hover flip for large cards on desktop */
+@media (hover: hover) and (pointer: fine) {
+
+  .card-flip-large:hover .card-flip-large-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-flip-large:hover .card-flip-large-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+}
+
+/* 10.26 - Disable hover flip for large cards on touch devices */
+@media (hover: none) and (pointer: coarse) {
+
+  .card-flip-large:not(.is-active):hover .card-flip-large-front {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card-flip-large:not(.is-active):hover .card-flip-large-back {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+}
+
+/* 10.27 - Activate flip state for large cards via class toggle */
+.card-flip-large.is-active .card-flip-large-front {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-flip-large.is-active .card-flip-large-back {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 10.28 - Add close icon to active large card on mobile */
+@media (max-width: 768px) {
+
+  .card-flip-large.is-active .card-flip-large-back::after {
+    content: "×";
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    font-size: 22px;
+    line-height: 1;
+
+    color: #C6A75E;
+    opacity: 0.85;
+
+    pointer-events: none;
+  }
+
+}
+
+/* 10.29 - Expand large card into modal layout on mobile */
+@media (max-width: 768px) {
+
+  .card-flip-large.is-active {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: min(90vw, 520px);
+    max-height: 80vh;
+
+    z-index: var(--z-modal);
+
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+}
+
+/* 10.30 - Add overlay backdrop for active large cards on mobile */
+@media (max-width: 768px) {
+
+  .card-flip-large-grid:has(.card-flip-large.is-active)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    background: rgba(36, 69, 66, 0.75);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    z-index: var(--z-overlay);
+  }
+
+}
+
+/* 10.31 - Define image handling for large flip card front */
+.card-flip-large-front .wp-block-image {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.card-flip-large-front .wp-block-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 10.32 - Stack large flip cards vertically on mobile */
+@media (max-width: 768px) {
+
+  .card-flip-large-grid .wp-block-columns {
+    flex-direction: column !important;
+  }
+
+  .card-flip-large-grid .wp-block-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-basis: 100% !important;
+  }
+
+}
+
+/* 10.33 - Control layout and width of large flip cards on desktop */
+@media (min-width: 782px) {
+
+  .card-flip-large-grid .wp-block-columns {
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .card-flip-large-grid .wp-block-column {
+    flex: 0 1 380px;
+    max-width: 380px;
+  }
+
+}
+
+/* 
+  10.34 Card Icon system (FINAL MERGED VERSION)
+*/
+
+/* Base column wrapper (positioning context for icon) */
+.card-column {
+  position: relative;
+}
+
+/* Card container */
+.card-box {
+  position: relative;
+  border-radius: 10px;
+  
+
+  /* IMPORTANT: allow icon to sit outside */
+  overflow: visible;
+}
+
+/* Icon container (centred above card) */
+.card-icon {
+  width: 84px;
+  height: 84px;
+  font-size: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eceeef;
+  border: 2.5px solid var(--theme-palette-color-2);
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  z-index: var(--z-content);
+
+  /* Scroll / transform system */
+  transition: transform 0.25s linear;
+  will-change: transform;
+}
+
+/* Ensure Stackable icon is perfectly centred */
+.card-icon .stk-block-icon__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Control icon size (SVG + IMG) */
+.card-icon svg,
+.card-icon img {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+/* Dark card variant */
+.section-dark-card .card-icon {
+  background: linear-gradient(
+    135deg,
+    #1e3f3b 0%,
+    #244542 50%,
+    #2a544f 100%
+  );
+}
+
+/* Mobile stability fix */
+@media (max-width: 768px) {
+
+  .card-icon {
+    transition: none;
+    will-change: auto;
+
+    transform: translate(-50%, -50%) translateZ(0);
+
+    backface-visibility: hidden;
+  }
+
+}
+
+/* Mobile spacing system */
+@media (max-width: 768px) {
+
+  .card-column.wp-block-column {
+    margin-bottom: 40px !important;
+  }
+
+  .card-column.wp-block-column:last-child {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 10.35 - Apply consistent vertical spacing between stacked card columns on mobile */
+@media (max-width: 768px) {
+
+  .card-column.wp-block-column {
+    margin-bottom: 40px !important;
+  }
+
+  .card-column.wp-block-column:last-child {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 10.36 - Define base blog card container with background, radius, and shadow */
+.blog-card {
+  position: relative;
+  background: #f5f5f7;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(11, 42, 71, 0.18);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 10.37 - Apply hover lift effect to blog cards on desktop devices */
+@media (hover: hover) and (pointer: fine) {
+  .blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(11, 42, 71, 0.35);
+  }
+}
+
+/* 10.38 - Ensure blog cards use vertical flex layout and fill available height */
+.wp-block-post-template .blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* 10.39 - Keep blog post excerpt aligned to bottom of card layout */
+.wp-block-post-template .blog-card .wp-block-post-excerpt {
+  margin-top: auto;
+}
+
+/* 10.40 - Fix blog post title link styling and remove default underline */
+.blog-card .wp-block-post-title a {
+  color: var(--theme-palette-color-3);
+  text-decoration: none;
+}
+
+/* 10.41 - Apply hover colour change to blog post title links */
+.blog-card .wp-block-post-title a:hover {
+  color: #3FA7FF;
+}
+
+/* 10.42 - Enable pointer events only on blog title link and overlay layer */
+.blog-card .wp-block-post-title a,
+.blog-card .wp-block-post-title a::after {
+  pointer-events: auto;
+}
+
+/* 10.43 - Define blog card header layout using grid (title left, date right) */
+.wp-block-post-template .blog-card .wp-block-group {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+/* 10.44 - Style blog post title within card */
+.wp-block-post-template .blog-card .wp-block-post-title {
+  grid-column: 1;
+  grid-row: 1;
+
+  color: var(--theme-palette-color-3);
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
+
+  margin: 0;
+  padding-top: 0;
+
+  text-align: left;
+}
+
+/* 10.45 - Style blog post date within card */
+.wp-block-post-template .blog-card .wp-block-post-date {
+  grid-column: 2;
+  grid-row: 1;
+
+  color: var(--theme-palette-color-3);
+  opacity: 0.6;
+  font-size: 0.85rem;
+
+  text-align: right;
+  white-space: nowrap;
+
+  padding-top: 20px;
+}
+
+/* 10.46 - Define fixed height for blog featured image to ensure alignment */
+.blog-card .wp-block-post-featured-image {
+  height: 220px;
+  margin-bottom: 18px;
+}
+
+/* 10.47 - Ensure featured image fills container and maintains aspect ratio */
+.blog-card .wp-block-post-featured-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 10.48 - Configure responsive post grid layout for compact blog listing (tablet) */
+@media (max-width: 1024px) {
+  .post-list-compact .wp-block-post-template {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 10.49 - Configure responsive post grid layout for compact blog listing (mobile) */
+@media (max-width: 768px) {
+  .post-list-compact .wp-block-post-template {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 10.50 - Style compact post list featured images with consistent sizing and radius */
+.post-list-compact .wp-block-post-featured-image img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* 10.51 - Adjust compact post list image height on larger desktop screens */
+@media (min-width: 1024px) {
+  .post-list-compact .wp-block-post-featured-image img {
+    max-height: 200px;
+  }
+}
+
+/* 10.52 - Enable full-card clickable area for compact blog posts */
+.post-list-compact li.wp-block-post {
+  position: relative;
+}
+
+/* 10.53 - Ensure inner elements remain above clickable overlay */
+.post-list-compact li.wp-block-post > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 10.54 - Reset blog title link positioning for overlay click system */
+.post-list-compact li.wp-block-post .wp-block-post-title a {
+  position: static;
+}
+
+/* 10.55 - Expand clickable area across entire blog card using pseudo-element */
+.post-list-compact li.wp-block-post .wp-block-post-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+/* ==================================================
+  11 - SLIDERS AND CAROUSELS
+================================================== */
+
+/* 11.01 - Enable horizontal scroll container for slider on mobile */
+@media (max-width: 781px) {
+
+  .horizontal-scroll-slider {
+    overflow: hidden;
+  }
+
+  /* 11.02 - Convert columns into horizontal scrollable row with snap behaviour */
+  .horizontal-scroll-slider .wp-block-columns,
+  .horizontal-scroll-slider .wp-block-columns-is-layout-flex {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0 !important;
+  }
+
+  /* 11.03 - Set each column to full width slide with snap alignment */
+  .horizontal-scroll-slider .wp-block-column {
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+    padding-right: 24px;
+  }
+
+  /* 11.04 - Hide scrollbar for horizontal slider on WebKit browsers */
+  .horizontal-scroll-slider .wp-block-columns::-webkit-scrollbar {
+    display: none;
+  }
+
+}
+
+/* 11.05 - Convert horizontal slider into grid layout on desktop */
+@media (min-width: 782px) {
+
+  .horizontal-scroll-slider .wp-block-columns,
+  .horizontal-scroll-slider .wp-block-columns-is-layout-flex {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    overflow: visible;
+  }
+
+  /* 11.06 - Reset column sizing and spacing for desktop layout */
+  .horizontal-scroll-slider .wp-block-column {
+    max-width: none;
+    padding-right: 0;
+  }
+
+}
+
+/* 11.07 - Constrain carousel width and centre within container */
+.card-slider-contained .stk-block-carousel__slider-wrapper {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 11.08 - Ensure each carousel slide behaves as a flexible column */
+.card-slider-contained .stk-block-column[role="listitem"] {
+  display: flex;
+}
+
+/* 11.09 - Stack inner slide content vertically and fill full width */
+.card-slider-contained .stk-inner-blocks {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* 11.10 - Style main testimonial quote text */
+.card-slider-contained .content-quote-large {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.45;
+  margin: 0;
+  color: #244542;
+  font-style: italic;
+}
+
+/* 11.11 - Style testimonial attribution text */
+.card-slider-contained .content-attribution {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: #244542;
+}
+
+/* 11.12 - Remove default carousel button styles and SVG icons */
+.content-slider-controls .stk-block-carousel__button {
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.content-slider-controls .stk-block-carousel__button svg {
+  display: none;
+}
+
+/* 11.13 - Create custom gold chevron arrows for carousel controls */
+.content-slider-controls .stk-block-carousel__button::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  border-top: 3px solid #C8A24A;
+  border-right: 6px solid #C8A24A;
+}
+
+/* 11.14 - Rotate chevrons for previous and next directions */
+.content-slider-controls .stk-block-carousel__button__prev::after {
+  transform: rotate(-135deg);
+}
+
+.content-slider-controls .stk-block-carousel__button__next::after {
+  transform: rotate(45deg);
+}
+
+/* 11.15 - Position carousel navigation arrows relative to slider */
+.card-slider-contained .stk-block-carousel__buttons {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.card-slider-contained .stk-block-carousel__button {
+  position: absolute !important;
+  pointer-events: auto;
+}
+
+/* 11.16 - Offset previous and next arrows outward on desktop */
+.card-slider-contained .stk-block-carousel__button__prev {
+  left: -80px !important;
+}
+
+.card-slider-contained .stk-block-carousel__button__next {
+  right: -80px !important;
+}
+
+/* 11.17 - Adjust carousel padding and arrow size/position for mobile */
+@media (max-width: 768px) {
+
+  .card-slider-contained .stk-inner-blocks {
+    padding: 22px 20px;
+  }
+
+  .card-slider-contained .stk-block-carousel__button__prev {
+    left: -35px !important;
+  }
+
+  .card-slider-contained .stk-block-carousel__button__next {
+    right: -35px !important;
+  }
+
+  .content-slider-controls .stk-block-carousel__button::after {
+    width: 15px;
+    height: 15px;
+    border-top: 2px solid #C8A24A;
+    border-right: 6px solid #C8A24A;
+  }
+
+}
+/* 11.18 - Stabilise heading wrapper for absolute quote positioning */
+.card-slider-contained .quote-heading-wrap {
+  position: relative;
+  display: inline-block;
+
+  /* CRITICAL FIX */
+  isolation: isolate;
+}
+
+/* 11.19 - Base styling for decorative quote marks */
+.card-slider-contained .quote-mark-left,
+.card-slider-contained .quote-mark-right {
+  position: absolute;
+  font-size: 10rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
+
+  z-index: -1; /* sit behind text */
+}
+
+/* 11.20 - Left quote positioning */
+.card-slider-contained .quote-mark-left {
+  left: 0;
+  top: 0;
+  transform: translate(-150%, -15%);
+}
+
+/* 11.21 - Right quote positioning */
+.card-slider-contained .quote-mark-right {
+  right: 0;
+  top: 0;
+  transform: translate(150%, -15%);
+}
+
+/* ==================================================
+  12 - FORMS
+================================================== */
+
+/* 12.01 - Style all WPForms input fields with consistent layout, spacing, and typography */
+body .wpforms-form input[type="text"],
+body .wpforms-form input[type="email"],
+body .wpforms-form input[type="tel"],
+body .wpforms-form textarea,
+body .wpforms-form select {
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(11, 42, 71, 0.25);
+  background: #f5f5f7;
+
+  height: auto !important;
+  min-height: 48px;
+  padding: 12px 16px;
+  line-height: 1.4 !important;
+
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* 12.02 - Ensure placeholder text uses consistent line height */
+body .wpforms-form input::placeholder,
+body .wpforms-form textarea::placeholder {
+  line-height: 1.4 !important;
+}
+
+/* 12.03 - Set minimum height and padding for textarea fields */
+body .wpforms-form textarea {
+  min-height: 140px;
+  padding: 12px 16px;
+}
+
+/* 12.04 - Apply focus styles to form fields with highlight and shadow */
+body .wpforms-form input:focus,
+body .wpforms-form textarea:focus,
+body .wpforms-form select:focus {
+  outline: none;
+  border-color: #258EFF;
+  box-shadow: 0 0 0 3px rgba(37, 142, 255, 0.18);
+}
+
+/* 12.05 - Set default label colour using theme palette variable */
+.wpforms-form {
+  --wpforms-label-color: var(--theme-palette-color-3);
+}
+
+/* 12.06 - Override label colour when inside palette-4 context */
+.has-palette-color-4-color .wpforms-form {
+  --wpforms-label-color: var(--theme-palette-color-4);
+}
+
+/* 12.07 - Style form labels with weight, spacing, and center alignment */
+body .wpforms-form label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  text-align: center;
+}
+
+/* 12.08 - Style individual form fields with spacing and centered layout */
+body .wpforms-form .wpforms-field {
+  margin-bottom: 18px;
+  width: 100% !important;
+  max-width: 700px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+  clear: both !important;
+  text-align: center;
+}
+
+/* 12.09 - Style confirmation message text spacing and typography */
+body .wpforms-confirmation-container-full p,
+body .wpforms-confirmation-container p {
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* 12.10 - Remove bottom margin from last paragraph in confirmation messages */
+body .wpforms-confirmation-container-full p:last-child,
+body .wpforms-confirmation-container p:last-child {
+  margin-bottom: 0;
+}
+
+/* 12.11 - Center-align entire WPForms form container */
+body .wpforms-container .wpforms-form {
+  text-align: center;
+}
+
+/* 12.12 - Constrain field container width and center it */
+body .wpforms-container .wpforms-form .wpforms-field-container {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 12.13 - Force all WPForms column layouts to full width and center alignment */
+body .wpforms-container .wpforms-form .wpforms-one-half,
+body .wpforms-container .wpforms-form .wpforms-one-third,
+body .wpforms-container .wpforms-form .wpforms-two-third,
+body .wpforms-container .wpforms-form .wpforms-one-fourth,
+body .wpforms-container .wpforms-form .wpforms-three-fourth,
+body .wpforms-container .wpforms-form .wpforms-inline {
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  float: none !important;
+}
+
+/* 12.14 - Center-align submit button container */
+body .wpforms-container .wpforms-submit-container {
+  text-align: center;
+}
+
+/* 12.15 - Style WPForms submit button to match site CTA design */
+body .wpforms-container button.wpforms-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.9em 1.4em;
+  border-radius: 10px;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+
+  background: #244542 !important;
+  border: 2px solid var(--theme-palette-color-2) !important;
+
+  color: #ffffff !important;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 12.16 - Define hover state for WPForms submit button */
+body .wpforms-container button.wpforms-submit:hover {
+  transform: translateY(-1px);
+
+  background: transparent !important;
+  color: var(--theme-palette-color-2) !important;
+  border-color: var(--theme-palette-color-2) !important;
+}
+
+/* 12.17 - Style WPForms confirmation container with background and padding */
+.wpforms-confirmation-container {
+  background: var(--wp--preset--color--palette-1);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+
+/* ==================================================
+  13 - DECORATIONS AND VISUAL
+================================================== */
+
+/* 13.01 - Enable container for decorative corner border accents */
+.corner-border-accent {
+  position: relative;
+}
+
+/* 13.02 - Add top-left corner border accent using pseudo-element */
+.corner-border-accent::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 15%;
+  height: 15%;
+
+  border-top: 1.5px solid #C6A75E;
+  border-left: 1.5px solid #C6A75E;
+
+  border-top-left-radius: 10px;
+
+  pointer-events: none;
+}
+
+/* 13.03 - Add bottom-right corner border accent using pseudo-element */
+.corner-border-accent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  width: 15%;
+  height: 15%;
+
+  border-bottom: 1.5px solid #C6A75E;
+  border-right: 1.5px solid #C6A75E;
+
+  border-bottom-right-radius: 10px;
+
+  pointer-events: none;
+}
+
+/* 13.04 - Apply custom clip-path shape to hero image for decorative effect */
+body.home .hero-section .hero-image,
+.hero-section .hero-image {
+  clip-path: url(#hero-curve);
+}
+
+/* 13.05 - Image overlay card system (FULL COMPONENT) */
+.image-overlay-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+
+  padding: 0 !important;
+
+  transform: translateZ(0);
+  will-change: transform;
+
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* Reset Gutenberg image spacing */
+.image-overlay-card figure.wp-block-image,
+.image-overlay-card .wp-block-image {
+  margin: 0 !important;
+}
+
+.image-overlay-card figure.wp-block-image {
+  line-height: 0;
+}
+
+/* Overlay gradient layer */
+.image-overlay-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(36, 69, 66, 0.90) 0%,
+    rgba(36, 69, 66, 0.65) 45%,
+    rgba(36, 69, 66, 0.0) 100%
+  );
+
+  opacity: 1;
+  z-index: 2;
+  pointer-events: none;
+
+  transition: opacity 0.35s ease;
+}
+
+/* Remove overlay on hover */
+.image-overlay-card:hover::after {
+  opacity: 0;
+}
+
+/* Image behaviour */
+.image-overlay-card .wp-block-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  transform: scale(1);
+  transform-origin: center center;
+
+  transition: transform 0.6s ease, filter 0.35s ease;
+}
+
+/* Image hover effect */
+.image-overlay-card:hover .wp-block-image img {
+  transform: scale(1.4);
+  filter: brightness(0.75) saturate(0.7);
+}
+
+/* Label base */
+.image-overlay-card .image-hover-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding-left: 20px;
+  padding-right: 14px;
+
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  text-align: left;
+
+  color: #F5F5F7 !important;
+
+  z-index: 3;
+  opacity: 1;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+}
+
+/* Label text clamp */
+.image-overlay-card .image-hover-label p {
+  margin: 0;
+
+display: -webkit-box;
+-webkit-line-clamp: 2;
+line-clamp: 2;
+-webkit-box-orient: vertical;
+overflow: hidden;
+}
+
+/* Hide label on hover */
+.image-overlay-card:hover .image-hover-label {
+  opacity: 0;
+}
+
+/* Desktop hover scale */
+@media (hover: hover) and (pointer: fine) {
+  .image-overlay-card:hover {
+    transform: scale(1.2) translateY(-10px);
+    z-index: 50;
+    box-shadow: 0 0 0 2px var(--theme-palette-color-2);
+  }
+}
+
+/* Mobile behaviour */
+@media (hover: none) and (pointer: coarse) {
+
+  .image-overlay-card:hover .image-hover-label {
+    opacity: 1 !important;
+  }
+
+  .image-overlay-card.is-active {
+    transform: scale(1.25) translateY(-4px);
+    z-index: 20;
+  }
+
+  .image-overlay-card.is-active .image-hover-label {
+    opacity: 0 !important;
+  }
+}
+
+/* Mobile label sizing */
+@media (max-width: 768px) {
+  .image-overlay-card .image-hover-label {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    padding: 4px 8px;
+  }
+}
+
+/* Tablet behaviour */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .image-overlay-card:not(.is-active) .image-hover-label {
+    opacity: 0;
+  }
+
+  .wp-block-image.image-overlay-card img:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* 13.06 - Define fade-in animation for overlays */
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 13.07 - Remove default list styling for custom lists */
+.list-styled {
+  list-style: none;
+  padding-left: 0;
+}
+
+/* 13.08 - Style individual list items with custom spacing */
+.list-styled li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+}
+
+/* 13.09 - Define elevated square image container with clipping and aspect ratio */
+.wp-block-image.image-style-elevated {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  aspect-ratio: 1 / 1;
+  display: block;
+  line-height: 0;
+}
+
+/* 13.10 - Ensure elevated images fill container with transition effects */
+.wp-block-image.image-style-elevated img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 13.11 - Apply light section styling for elevated images */
+.section-light .image-style-elevated img {
+  background-color: #f5f5f7;
+  box-shadow: 0 10px 26px rgba(11, 42, 71, 0.50);
+}
+
+/* 13.12 - Apply dark section styling for elevated images */
+.section-dark .image-style-elevated img {
+  box-shadow:
+    0 0 26px rgba(255, 255, 255, 0.15),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* 13.13 - Add hover scale effect to elevated images on desktop */
+@media (hover: hover) and (pointer: fine) {
+  .image-style-elevated img:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* 13.14 - Define elevated landscape image container */
+.wp-block-image.image-style-elevated-landscape {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* 13.15 - Ensure landscape images scale correctly with transitions */
+.wp-block-image.image-style-elevated-landscape img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* 13.16 - Apply light styling to landscape images */
+.section-light .image-style-elevated-landscape img {
+  background-color: #f5f5f7;
+  box-shadow: 0 10px 26px rgba(11, 42, 71, 0.18);
+}
+
+/* 13.17 - Apply dark styling to landscape images */
+.section-dark .image-style-elevated-landscape img {
+  box-shadow:
+    0 0 26px rgba(255, 255, 255, 0.15),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* 13.18 - Apply hover zoom and brightness effect to landscape images */
+@media (hover: hover) and (pointer: fine) {
+  .image-style-elevated-landscape img {
+    transform-origin: center center;
+  }
+
+  .image-style-elevated-landscape:hover img {
+    transform: scale(1.5);
+    filter: brightness(0.85);
+  }
+}
+
+/* 13.19 - Apply rounded clipping to image containers */
+.image-cover-rounded {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* 13.20 - Enable relative positioning for flow arrow container */
+.flow-arrow > * {
+  position: relative;
+}
+
+/* 13.21 - Add arrow connector between flow elements */
+.flow-arrow > *:not(:last-child)::after {
+  content: "";
+  width: 90px;
+  height: 50px;
+  background-image: url('https://gold-seal-843619.hostingersite.com/wp-content/uploads/Arrow.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 20%;
+  right: -60px;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* 13.22 - Hide flow arrows on mobile */
+@media (max-width: 768px) {
+  .flow-arrow > *::after {
+    display: none;
+  }
+}
+
+/* 13.23 - Convert feature list layout to vertical stack on mobile */
+@media (max-width: 781px) {
+
+  .feature-list-vertical .wp-block-group.is-layout-flex {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+  }
+
+  /* 13.24 - Adjust spacing for feature list icons */
+  .feature-list-vertical .wp-block-group.is-layout-flex figure {
+    margin: 0 0 -40px 0 !important;
+  }
+
+  /* 13.25 - Adjust heading spacing in feature list */
+  .feature-list-vertical .wp-block-group.is-layout-flex h3 {
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 12px !important;
+  }
+
+  /* 13.26 - Adjust paragraph spacing in feature list */
+  .feature-list-vertical .wp-block-group.is-layout-flex p {
+    margin-top: 0;
+    margin-bottom: 30px !important;
+    text-align: left;
+  }
+
+  /* 13.27 - Set icon size in feature list */
+  .feature-list-vertical .wp-block-group.is-layout-flex img {
+    width: 70px !important;
+    height: auto;
+  }
+}
+
+/* 13.28 - Add subtle decorative radial gradients to section background */
+.section-decor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+
+  background:
+    radial-gradient(
+      circle at 85% 18%,
+      rgba(200,162,74,0.05) 0%,
+      rgba(200,162,74,0.025) 35%,
+      transparent 65%
+    ),
+    radial-gradient(
+      circle at 18% 85%,
+      rgba(200,162,74,0.045) 0%,
+      rgba(200,162,74,0.02) 40%,
+      transparent 70%
+    );
+}
+
+/* 13.29 - Define container for moving SVG decorative element */
+.moving-svg {
+  position: relative;
+  padding-top: 40px;
+}
+
+/* 13.30 - Add masked decorative SVG element using pseudo-element */
+.moving-svg::after {
+  content: "";
+  position: absolute;
+
+  width: clamp(80px, 8vw, 120px);
+  height: clamp(80px, 8vw, 120px);
+
+  right: 100px;
+  top: 7%;
+
+  opacity: 0.6;
+
+  background-color: var(--theme-palette-color-2);
+
+  -webkit-mask-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/Bee-Solo.svg");
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+
+  mask-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/Bee-Solo.svg");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+
+  pointer-events: none;
+  z-index: 5;
+}
+
+.moving-svg::after {
+  animation-name: bee-scroll-flight;
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+
+  animation-timeline: view();
+  animation-range: entry 0% cover 100%;
+}
+
+/* 13.31 - Disable decorative bee element for specific sections */
+.section-no-bee::after {
+  content: none !important;
+}
+
+/* 13.32 - Define custom bulletpoint list system and remove default list styling */
+.custom-bulletpoint {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+/* 13.33 - Style individual list items with spacing and positioning for custom bullets */
+.custom-bulletpoint li {
+  position: relative;
+  padding-left: 32px;
+  margin-bottom: 12px;
+  margin-left: 10px;
+}
+
+/* 13.34 - Add custom image-based bullet icon using pseudo-element */
+.custom-bulletpoint li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 18px;
+  height: 18px;
+
+  background-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/cropped-BB-Logo-No-Background-PNG.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* ==================================================
+  14 - CLIENT OVERRIDES
+================================================== */
+
+/* 14.01 - REMOVED CODE */
+
+
+/* 14.02 - REMOVED CODE */
+
+
+/* 14.03 - Hide author website (globe) icon to prevent crawlable external link */
+.author .author-box-socials a[aria-label="Website icon"] {
+  display: none !important;
+}
+
+/* 14.04 - Define mobile footer layout using grid structure */
+@media (max-width: 768px) {
+
+  /* 14.05 - Configure footer middle row container as two-column grid */
+  .ct-footer [data-row="middle"] .ct-container {
+    display: grid;
+    grid-template-columns: 0.3fr 0.7fr;
+    gap: 20px;
+  }
+
+  /* 14.06 - Position first footer column (menu) on left */
+  .ct-footer [data-column="widget-area-1"] {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  /* 14.07 - Position second footer column (contact) on right */
+  .ct-footer [data-column="widget-area-2"] {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  /* 14.08 - Hide social icons column on mobile */
+  .ct-footer [data-column="socials"] {
+    display: none;
+  }
+
+  /* 14.09 - Reduce font size for footer menu links on mobile */
+  .ct-footer .widget-menu a {
+    font-size: 10px;
+  }
+
+  /* 14.10 - Adjust font size and spacing for contact text on mobile */
+  .ct-footer [data-column="widget-area-2"] p {
+    font-size: 10px;
+    line-height: 2.2;
+  }
+
+  /* 14.11 - Apply consistent horizontal padding to footer container */
+  .ct-footer .ct-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  /* 14.12 - Center-align bottom row menu */
+  .ct-footer [data-row="bottom"] [data-column="menu"] {
+    text-align: center;
+  }
+
+  /* 14.13 - Reduce font size for bottom menu links */
+  .ct-footer [data-row="bottom"] [data-column="menu"] a {
+    font-size: 10px;
+  }
+
+  /* 14.14 - Add spacing above copyright section */
+  .ct-footer [data-row="bottom"] [data-column="copyright"] {
+    margin-top: 20px;
+  }
+
+}
+
+/* ==================================================
+   15 - FINAL OVERRIDES
+================================================== */
+
+/* 15.01 - Apply tablet-specific overrides for layout and components */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  /* 15.02 - Adjust hero section layout and spacing for tablet */
+  body.home .hero.wp-block-cover {
+    min-height: auto;
+    padding-top: 120px;
+    padding-bottom: 140px;
+    display: block;
+  }
+
+  /* 15.03 - Reset hero inner container layout and spacing */
+  body.home .hero .wp-block-cover__inner-container {
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+
+  /* 15.04 - Constrain hero paragraph width for readability */
+  body.home .hero p {
+    max-width: 52ch;
+  }
+
+  /* 15.05 - Add spacing above hero button group */
+  body.home .hero .wp-block-buttons {
+    margin-top: 26px;
+  }
+
+  /* 15.06 - Align hero heading to the left */
+  body.home .hero h1.wp-block-heading {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* 15.07 - Remove top margin from homepage hero H1 */
+  body.home .home-hero h1 {
+    margin-top: 0 !important;
+  }
+
+  /* 15.08 - Convert feature card grid to two-column layout on tablet */
+  .feature-card-grid .wp-block-columns {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+    grid-auto-rows: 1fr;
+  }
+
+  /* 15.09 - Ensure feature card columns stretch and fill width */
+  .feature-card-grid .wp-block-column {
+    width: 100% !important;
+    display: flex;
+  }
+
+  /* 15.10 - Adjust feature card layout and spacing */
+  .feature-card-grid .feature-card {
+    padding: 16px;
+    min-height: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 15.11 - Center-align images inside feature cards */
+  .feature-card-grid .wp-block-image {
+    text-align: center;
+  }
+
+  /* 15.12 - Constrain image size within feature cards */
+  .feature-card-grid .wp-block-image img {
+    max-width: 170px;
+    height: auto;
+  }
+
+  /* 15.13 - Disable hover interaction effects for feature cards on tablet */
+  .feature-card:hover .feature-card-front,
+  .feature-card:hover .feature-card-back {
+    opacity: initial !important;
+    pointer-events: initial !important;
+  }
+
+  /* 15.14 - Activate feature card front/back toggle using active state */
+  .feature-card.is-active .feature-card-front {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 15.15 - Reveal feature card back when active */
+  .feature-card.is-active .feature-card-back {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* 15.16 - Hide image overlay label unless card is active */
+  .image-overlay-card:not(.is-active) .image-hover-label {
+    opacity: 0;
+  }
+
+  /* 15.17 - Apply subtle image hover scale effect */
+  .wp-block-image.image-overlay-card img:hover {
+    transform: scale(1.03);
+  }
+}
