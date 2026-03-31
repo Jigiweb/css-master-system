@@ -1,0 +1,155 @@
+/* ==================================================
+  11 - SLIDERS AND CAROUSELS
+================================================== */
+
+/* 11.01 - Enable horizontal scroll container for slider on mobile */
+@media (max-width: 781px) {
+
+  .horizontal-scroll-slider {
+    overflow: hidden;
+  }
+
+  /* 11.02 - Convert columns into horizontal scrollable row with snap behaviour */
+  .horizontal-scroll-slider .wp-block-columns,
+  .horizontal-scroll-slider .wp-block-columns-is-layout-flex {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0 !important;
+  }
+
+  /* 11.03 - Set each column to full width slide with snap alignment */
+  .horizontal-scroll-slider .wp-block-column {
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
+    padding-right: 24px;
+  }
+
+  /* 11.04 - Hide scrollbar for horizontal slider on WebKit browsers */
+  .horizontal-scroll-slider .wp-block-columns::-webkit-scrollbar {
+    display: none;
+  }
+
+}
+
+/* 11.05 - Convert horizontal slider into grid layout on desktop */
+@media (min-width: 782px) {
+
+  .horizontal-scroll-slider .wp-block-columns,
+  .horizontal-scroll-slider .wp-block-columns-is-layout-flex {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    overflow: visible;
+  }
+
+  /* 11.06 - Reset column sizing and spacing for desktop layout */
+  .horizontal-scroll-slider .wp-block-column {
+    max-width: none;
+    padding-right: 0;
+  }
+
+}
+
+/* 11.07 - Constrain and center slider wrapper within container */
+.card-slider-contained .content-slider-controls .stk-block-carousel__slider-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 11.08 - Ensure carousel items stretch and use flex layout */
+.card-slider-contained .stk-block-column[role="listitem"] {
+  height: auto !important;
+  display: flex;
+}
+
+/* 11.09 - Ensure inner wrapper of carousel items fills available space */
+.card-slider-contained .stk-block-column[role="listitem"] > .stk-column-wrapper {
+  display: flex;
+  width: 100%;
+}
+
+/* 11.10 - Structure inner blocks of carousel cards as vertical flex layout */
+.card-slider-contained .stk-block-column[role="listitem"] .stk-inner-blocks {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* 11.11 - Style large quote text within card slider */
+.card-slider-contained .content-quote-large {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  line-height: 1.45;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  color: #244542;
+  font-style: italic;
+}
+
+/* 11.12 - Style attribution text within card slider */
+.card-slider-contained .content-attribution {
+  margin: 0;
+  margin-top: 16px;
+  padding-top: 8px;
+
+  text-align: left;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+
+  opacity: 1;
+  color: #244542;
+}
+
+/* 11.13 - Adjust slider padding and navigation controls for mobile */
+@media (max-width: 768px) {
+
+  .card-slider-contained .stk-block-column[role="listitem"] .stk-inner-blocks {
+    padding: 22px 20px;
+  }
+
+  /* 11.14 - Style carousel arrow icon appearance */
+  .card-slider-contained .content-slider-controls .stk-block-carousel__button::after {
+    width: 15px;
+    height: 15px;
+    border-top: 2px solid #C8A24A;
+    border-right: 6px solid #C8A24A;
+  }
+
+  /* 11.15 - Position carousel navigation buttons centrally over slider */
+  .card-slider-contained .content-slider-controls .stk-block-carousel__buttons {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  /* 11.16 - Enable interaction for individual carousel buttons */
+  .card-slider-contained .content-slider-controls .stk-block-carousel__button {
+    position: absolute !important;
+    pointer-events: auto;
+  }
+
+  /* 11.17 - Position previous button to the left of slider */
+  .card-slider-contained .content-slider-controls .stk-block-carousel__button__prev {
+    left: -35px !important;
+  }
+
+  /* 11.18 - Position next button to the right of slider */
+  .card-slider-contained .content-slider-controls .stk-block-carousel__button__next {
+    right: -35px !important;
+  }
+
+}

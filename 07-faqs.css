@@ -1,0 +1,77 @@
+/* ==================================================
+  07 - FAQS
+================================================== */
+
+/* 07.01 - Style accordion panel surface with background, padding, and rounded corners */
+.accordion-panel-surface {
+background-color: rgba(11, 42, 71, 0.9);
+padding: 16px 20px;
+border-radius: 10px;
+}
+
+/* 07.02 - Style FAQ accordion heading toggle with font size, weight, and padding */
+.faq-section .wp-block-accordion-heading__toggle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 20px 30px;
+}
+
+/* 07.03 - Define padding for FAQ accordion panel content */
+.faq-section .wp-block-accordion-panel {
+    padding: 10px 30px 25px 30px;
+}
+
+/* 07.04 - Reset paragraph margins inside FAQ accordion panels */
+.faq-section .wp-block-accordion-panel p {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* 07.05 - Define FAQ panel container styling with background, padding, and border radius */
+.faq-panel {
+ background-color: var(--wp--preset--color--palette-3);
+  padding: 16px 20px;
+  border-radius: 10px;
+}
+
+/* 07.06 - Style clickable FAQ question row within details/summary element */
+.faq-section details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 0 18px;
+}
+
+/* 07.07 - Remove default summary marker in WebKit browsers */
+.faq-section details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 07.08 - Remove default summary marker in other browsers */
+.faq-section details summary::marker {
+  content: "";
+}
+
+/* 07.09 - Add custom chevron indicator before FAQ summary text */
+.faq-section details summary::before {
+  content: "›";
+  display: inline-block;
+  margin-right: 12px;
+
+  color: var(--wp--preset--color--palette-3);
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1;
+
+  transform: rotate(0deg);
+  transition: transform 0.25s ease;
+}
+
+/* 07.10 - Rotate chevron indicator when FAQ item is expanded */
+.faq-section details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+/* 07.11 - Add spacing between individual FAQ items */
+.faq-section details {
+  margin-bottom: 12px;
+}

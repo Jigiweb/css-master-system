@@ -1,0 +1,106 @@
+/* ==================================================
+  09 - BUTTONS AND LINKS
+================================================== */
+
+/* 09.01 - Configure button container spacing and allow wrapping of buttons */
+.wp-block-buttons {
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* 09.02 - Prevent individual buttons from stretching within the container */
+.wp-block-buttons .wp-block-button {
+  flex: 0 0 auto;
+}
+
+/* 09.03 - Define primary button layout, typography, and gradient styling */
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+
+  width: auto;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+
+  padding: 0.9em 1.4em;
+  border-radius: 10px;
+
+  background: linear-gradient(
+    90deg,
+    #8C6A2A 0%,
+    #B8963A 30%,
+    #D4AF37 50%,
+    #B8963A 70%,
+    #8C6A2A 100%
+  );
+
+  color: var(--theme-palette-color-1) !important;
+
+  text-decoration: none !important;
+  text-align: center;
+
+  white-space: nowrap;
+
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+/* 09.04 - Add arrow icon to primary button using pseudo-element */
+.wp-block-button__link::after {
+  content: "➝";
+  font-size: 1.4em;
+  line-height: 1;
+  transform: translateY(1px);
+  transition: transform 0.2s ease;
+}
+
+/* 09.05 - Animate arrow icon movement on button hover */
+.wp-block-button__link:hover::after {
+  transform: translateX(4px) translateY(1px);
+}
+
+/* 09.06 - Define hover state for primary button with gradient reversal and lift effect */
+.wp-block-button__link:hover {
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #B8963A 30%,
+    #8C6A2A 50%,
+    #B8963A 70%,
+    #D4AF37 100%
+  );
+
+  transform: translateY(-1px);
+}
+
+/* 09.07 - Define secondary button style with transparent background and border */
+.wp-block-button.button-secondary .wp-block-button__link {
+  background: transparent;
+  border: 2px solid var(--theme-palette-color-2);
+  color: var(--theme-palette-color-4) !important;
+}
+
+/* 09.08 - Define hover state for secondary button with colour change */
+.wp-block-button.button-secondary .wp-block-button__link:hover {
+  background: transparent;
+  color: var(--theme-palette-color-2) !important;
+}
+
+/* 09.09 - Apply emphasis styling to non-button links within specific sections */
+.link-emphasis a:not(.wp-block-button__link):not(.menu-link) {
+  font-weight: 600;
+}
+
+/* 09.10 - Adjust button border colour on hover within light sections */
+.section-light .button-context-hover:hover {
+  border-color: var(--wp--preset--color--palette-1);
+}
+
+/* 09.11 - Adjust button border colour on hover within dark sections */
+.section-dark .button-context-hover:hover {
+  border-color: var(--wp--preset--color--palette-3);
+}

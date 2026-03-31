@@ -1,0 +1,85 @@
+/* ==================================================
+  14 - CLIENT OVERRIDES
+================================================== */
+
+/* 14.01 - Style featured images in compact post list with fixed height and rounded corners */
+.post-list-compact .wp-block-post-featured-image img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+/* 14.02 - Reduce featured image height slightly on larger desktop screens */
+@media (min-width: 1024px) {
+  .post-list-compact .wp-block-post-featured-image img {
+    max-height: 200px;
+  }
+}
+
+/* 14.03 - Hide author website (globe) icon to prevent crawlable external link */
+.author .author-box-socials a[aria-label="Website icon"] {
+  display: none !important;
+}
+
+/* 14.04 - Define mobile footer layout using grid structure */
+@media (max-width: 768px) {
+
+  /* 14.05 - Configure footer middle row container as two-column grid */
+  .ct-footer [data-row="middle"] .ct-container {
+    display: grid;
+    grid-template-columns: 0.3fr 0.7fr;
+    gap: 20px;
+  }
+
+  /* 14.06 - Position first footer column (menu) on left */
+  .ct-footer [data-column="widget-area-1"] {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  /* 14.07 - Position second footer column (contact) on right */
+  .ct-footer [data-column="widget-area-2"] {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  /* 14.08 - Hide social icons column on mobile */
+  .ct-footer [data-column="socials"] {
+    display: none;
+  }
+
+  /* 14.09 - Reduce font size for footer menu links on mobile */
+  .ct-footer .widget-menu a {
+    font-size: 10px;
+  }
+
+  /* 14.10 - Adjust font size and spacing for contact text on mobile */
+  .ct-footer [data-column="widget-area-2"] p {
+    font-size: 10px;
+    line-height: 2.2;
+  }
+
+  /* 14.11 - Apply consistent horizontal padding to footer container */
+  .ct-footer .ct-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  /* 14.12 - Center-align bottom row menu */
+  .ct-footer [data-row="bottom"] [data-column="menu"] {
+    text-align: center;
+  }
+
+  /* 14.13 - Reduce font size for bottom menu links */
+  .ct-footer [data-row="bottom"] [data-column="menu"] a {
+    font-size: 10px;
+  }
+
+  /* 14.14 - Add spacing above copyright section */
+  .ct-footer [data-row="bottom"] [data-column="copyright"] {
+    margin-top: 20px;
+  }
+
+}

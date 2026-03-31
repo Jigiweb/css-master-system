@@ -1,0 +1,94 @@
+/* ==================================================
+  05 - HEADER
+================================================== */
+
+/* 05.01 - Set default and active header menu link colour */
+header#header .ct-menu-link,
+header#header .current-menu-item > .ct-menu-link,
+header#header .current_page_item > .ct-menu-link,
+header#header .current-menu-ancestor > .ct-menu-link {
+color: #C6A75E !important;
+}
+
+/* 05.02 - Change header menu link colour on hover and focus */
+header#header .ct-menu-link:hover,
+header#header .ct-menu-link:focus {
+color: #3FA7FF !important;
+}
+
+/* 05.03 - Apply default gradient background to header when not in panel/open state */
+body:not(.ct-panel-open) header#header.ct-header {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 05.04 - Make header transparent and overlay content on homepage and standard pages */
+body.home:not(.ct-panel-open) header#header.ct-header,
+body.page:not(.ct-panel-open) header#header.ct-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: var(--z-header);
+  background: transparent !important;
+}
+
+/* 05.05 - Align hero H1 heading to the left with no horizontal margins */
+.hero h1.wp-block-heading {
+  text-align: left;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* 05.06 - Add decorative logo divider at top of mobile off-canvas menu */
+#offcanvas.ct-panel.ct-header::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 140px;
+  height: 55px;
+
+  background-image: url("https://gold-seal-843619.hostingersite.com/wp-content/uploads/cropped-BB-Logo-No-Background-PNG.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  filter: none;
+}
+
+/* 05.07 - Position and scale the mobile menu close button */
+#offcanvas.ct-panel.ct-header .ct-toggle-close {
+  top: 25px;
+  right: 10px;
+  transform: scale(0.8);
+  transform-origin: top right;
+}
+
+/* 05.08 - Add spacing at the top of mobile menu content area */
+#offcanvas.ct-panel.ct-header .ct-panel-content {
+  padding-top: 30px;
+}
+
+/* 05.09 - Apply gradient background to mobile off-canvas menu */
+#offcanvas.ct-panel.ct-header {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  ) !important;
+}
+
+/* 05.10 - Hide blog post meta information on single post pages */
+body.single-post .ct-post-meta,
+body.single-post .entry-meta {
+  display: none;
+}

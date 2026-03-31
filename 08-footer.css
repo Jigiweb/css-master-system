@@ -1,0 +1,94 @@
+/* ==================================================
+  08 - FOOTER
+================================================== */
+
+/* 08.01 - Set default and active link colours for footer navigation links */
+.ct-footer .ct-menu-link,
+.ct-footer .widget-menu a,
+.ct-footer .current-menu-item > a,
+.ct-footer .current_page_item > a,
+.ct-footer .current-menu-ancestor > a {
+  color: var(--theme-palette-color-2);
+}
+
+/* 08.02 - Normalize footer menu link font weight and remove underline */
+.ct-footer .widget_nav_menu .widget-menu a {
+  font-weight: 400 !important;
+  text-decoration: none;
+}
+
+/* 08.03 - Change footer link colour on hover */
+.ct-footer .widget-menu a:hover,
+.ct-footer .footer-menu-inline .ct-menu-link:hover {
+  color: var(--theme-palette-color-7);
+}
+
+/* 08.04 - Apply gradient background and positioning to footer containers */
+footer#footer,
+.ct-footer {
+  position: relative;
+
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 08.05 - Add subtle top divider line to footer using pseudo-element */
+footer#footer::before,
+.ct-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+
+  background-image: linear-gradient(
+    to right,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0.5),
+    rgba(255,255,255,0)
+  );
+}
+
+/* 08.06 - Ensure inner footer rows use consistent gradient background */
+.ct-footer [data-row],
+.ct-footer-inner {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 08.07 - Create fixed floating back button with circular styling and positioning */
+.float-back-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #244542;
+  border: 2px solid #C6A75E;
+
+  color: #C6A75E;
+
+  z-index: 9999;
+
+  text-decoration: none;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}

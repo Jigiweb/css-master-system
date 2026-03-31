@@ -1,0 +1,107 @@
+/* ==================================================
+   15 - FINAL OVERRIDES
+================================================== */
+
+/* 15.01 - Apply tablet-specific overrides for layout and components */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  /* 15.02 - Adjust hero section layout and spacing for tablet */
+  body.home .hero.wp-block-cover {
+    min-height: auto;
+    padding-top: 120px;
+    padding-bottom: 140px;
+    display: block;
+  }
+
+  /* 15.03 - Reset hero inner container layout and spacing */
+  body.home .hero .wp-block-cover__inner-container {
+    min-height: 0;
+    display: block;
+    padding: 0;
+  }
+
+  /* 15.04 - Constrain hero paragraph width for readability */
+  body.home .hero p {
+    max-width: 52ch;
+  }
+
+  /* 15.05 - Add spacing above hero button group */
+  body.home .hero .wp-block-buttons {
+    margin-top: 26px;
+  }
+
+  /* 15.06 - Align hero heading to the left */
+  body.home .hero h1.wp-block-heading {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  /* 15.07 - Remove top margin from homepage hero H1 */
+  body.home .home-hero h1 {
+    margin-top: 0 !important;
+  }
+
+  /* 15.08 - Convert feature card grid to two-column layout on tablet */
+  .feature-card-grid .wp-block-columns {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px !important;
+    grid-auto-rows: 1fr;
+  }
+
+  /* 15.09 - Ensure feature card columns stretch and fill width */
+  .feature-card-grid .wp-block-column {
+    width: 100% !important;
+    display: flex;
+  }
+
+  /* 15.10 - Adjust feature card layout and spacing */
+  .feature-card-grid .feature-card {
+    padding: 16px;
+    min-height: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 15.11 - Center-align images inside feature cards */
+  .feature-card-grid .wp-block-image {
+    text-align: center;
+  }
+
+  /* 15.12 - Constrain image size within feature cards */
+  .feature-card-grid .wp-block-image img {
+    max-width: 170px;
+    height: auto;
+  }
+
+  /* 15.13 - Disable hover interaction effects for feature cards on tablet */
+  .feature-card:hover .feature-card-front,
+  .feature-card:hover .feature-card-back {
+    opacity: initial !important;
+    pointer-events: initial !important;
+  }
+
+  /* 15.14 - Activate feature card front/back toggle using active state */
+  .feature-card.is-active .feature-card-front {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 15.15 - Reveal feature card back when active */
+  .feature-card.is-active .feature-card-back {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  /* 15.16 - Hide image overlay label unless card is active */
+  .image-overlay-card:not(.is-active) .image-hover-label {
+    opacity: 0;
+  }
+
+  /* 15.17 - Apply subtle image hover scale effect */
+  .wp-block-image.image-overlay-card img:hover {
+    transform: scale(1.03);
+  }
+}

@@ -1,0 +1,184 @@
+/* ==================================================
+  04 - JAVASCRIPT FEATURES
+================================================== */
+
+/* 04.01 - Create full-screen modal overlay with centered content and dark background */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 42, 71, 0.85);
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 04.02 - Hide modal overlay when inactive */
+.modal-overlay.is-hidden {
+  display: none;
+}
+
+/* 04.03 - Ensure modal images scale correctly and display as block elements */
+.modal-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 04.04 - Style modal content container with sizing, scrolling, padding, and animation */
+.modal-content {
+  background: #f5f5f7;
+  width: min(1200px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 10px;
+  padding: 32px;
+  position: relative;
+  animation: overlayFadeIn 0.35s ease-out;
+}
+
+/* 04.05 - Apply drop shadow and rounded corners to images inside modal overlay */
+.modal-overlay .modal-image img {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+}
+
+/* 04.06 - Style modal title text */
+.modal-overlay .modal-title {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+/* 04.07 - Style primary modal body text */
+.modal-overlay .modal-text-primary {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin-bottom: 22px;
+}
+
+/* 04.08 - Style secondary and tertiary modal text */
+.modal-overlay .modal-text-secondary,
+.modal-overlay .modal-text-tertiary {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* 04.09 - Define specific sizing for modal title when using H3 */
+.modal-overlay h3.modal-title {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+/* 04.10 - Style modal subheadings (H4 elements) */
+.modal-overlay h4 {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+}
+
+/* 04.11 - Adjust modal layout and spacing for mobile devices */
+@media (max-width: 768px) {
+
+  .modal-content {
+    padding: 24px 20px;
+  }
+
+  .modal-content .wp-block-columns {
+    flex-direction: column;
+  }
+
+  .modal-image {
+    margin-bottom: 20px;
+  }
+
+  /* 04.12 - Toggle flip card visibility states when active on mobile */
+  .flip-card.is-active .flip-card-front {
+  opacity: 0;
+}
+
+.flip-card.is-active .flip-card-back {
+  opacity: 1;
+}
+}
+
+/* 04.13 - Define desktop bee scroll animation path */
+@keyframes bee-scroll-flight {
+
+  0% {
+    transform: translate(-150px, -20%);
+  }
+
+  25% {
+    transform: translate(-550px, calc(-20% - 40px));
+  }
+
+  50% {
+    transform: translate(-950px, calc(-20% - 80px));
+  }
+
+  75% {
+    transform: translate(-1150px, calc(-20% - 40px));
+  }
+
+  100% {
+    transform: translate(-1150px, -20%);
+  }
+
+}
+
+/* 04.14 - Define alternative bee scroll animation path for mobile devices */
+@media (max-width: 768px) {
+
+  @keyframes bee-scroll-flight {
+
+    0% {
+      transform: translate(200px, -90%);
+    }
+
+    60% {
+      transform: translate(-180px, -90%);
+    }
+
+    100% {
+      transform: translate(-180px, -90%);
+    }
+
+  }
+
+}
+
+/* 04.15 - Animate SVG illustration drawing effect */
+@keyframes drawIllustration{
+to{
+stroke-dashoffset:0;
+}
+}
+
+/* 04.16 - Fade in hero title animation */
+@keyframes showHeroTitle{
+to{
+opacity:1;
+}
+}
+
+/* 04.17 - Fade illustration stroke opacity over time */
+@keyframes fadeIllustration{
+0%{
+stroke-opacity:1;
+}
+
+100%{
+stroke-opacity:0.15;
+}
+}
+
+/* 04.18 - Define container for rotating or dynamic headline words */
+.rotating-word {
+  display: inline-block;
+  position: relative;
+}
+
+/* 04.19 - Apply highlight colour to dynamic or emphasised text */
+.highlight-text {
+  color: var(--wp--preset--color--palette-1);
+}

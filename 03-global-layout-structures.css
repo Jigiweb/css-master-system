@@ -1,0 +1,448 @@
+/* ==================================================
+  03 - GLOBAL LAYOUT AND STRUCTURE
+================================================== */
+
+/* 03.01 - Style map container with rounded corners, clipping, and minimum height to prevent layout shift */
+.map-container,
+.map-container > .wp-block-group__inner-container {
+  border-radius: 10px;
+  overflow: hidden;
+
+  /* Prevent layout shift on load */
+  min-height: 300px;
+}
+
+/* 03.02 - Define responsive typography for H2 headings */
+h2 {
+  font-size: clamp(1.9rem, 5vw, 3.2rem);
+  line-height: 1.2;
+}
+
+/* 03.03 - Define responsive typography for H3 headings */
+h3 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.25;
+}
+
+/* 03.04 - Define responsive typography for H4 headings */
+h4 {
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+  line-height: 1.3;
+}
+
+/* 03.05 - Define responsive typography for H5 headings */
+h5 {
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  line-height: 1.35;
+}
+
+/* 03.06 - Define responsive typography for H6 headings */
+h6 {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.4;
+}
+
+/* 03.07 - Define light section background gradient and base text colour */
+.section-light {
+position: relative;
+background: linear-gradient(
+90deg,
+#f4f5f6 0%,
+#eceeef 50%,
+#e3e6e8 100%
+);
+
+color: var(--theme-palette-color-3);
+}
+
+/* 03.08 - Define dark section background gradient and base text colour */
+.section-dark {
+position: relative;
+background: linear-gradient(
+90deg,
+#1b3835 0%,
+#244542 50%,
+#274c48 100%
+);
+
+/* Text colour base */
+color: var(--theme-palette-color-4);
+}
+
+/* 03.09 - Ensure all common text elements inherit colour inside light and dark sections */
+.section-light :where(
+h1, h2, h3, h4, h5, h6,
+p,
+strong,
+em,
+span,
+small,
+label
+),
+.section-dark :where(
+h1, h2, h3, h4, h5, h6,
+p,
+strong,
+em,
+span,
+small,
+label
+) {
+color: inherit;
+}
+
+/* 03.10 - Ensure list items inherit section text colour in light and dark sections */
+.section-light .entry-content li,
+.section-light .wp-block-group li,
+.section-dark .entry-content li,
+.section-dark .wp-block-group li {
+color: inherit;
+}
+
+/* 03.11 - Define styling for dark card variant including gradient, padding, and text colour */
+.section-dark-card {
+background: linear-gradient(
+90deg,
+#274c48 0%,
+#244542 50%,
+#1b3835 100%
+);
+border-radius: 10px;
+padding: 30px;
+color: var(--theme-palette-color-4);
+}
+
+/* 03.12 - Define styling for light card variant with gradient, padding, and subtle shadow */
+.section-light-card {
+background: linear-gradient(
+270deg,
+#f4f5f6 0%,
+#eceeef 50%,
+#e3e6e8 100%
+);
+
+border-radius: 10px;
+padding: 30px;
+
+color: var(--theme-palette-color-3);
+
+/* VERY subtle separation only */
+box-shadow:
+  0 0 60px rgba(255, 255, 255, 0.28),
+  0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* 03.13 - Ensure text inside light cards uses correct colour */
+.section-light-card :where(
+  h1, h2, h3, h4, h5, h6,
+  p
+) {
+  color: var(--theme-palette-color-3);
+}
+
+/* 03.14 - Constrain inner content width and apply consistent horizontal padding for full-width sections */
+.wp-block-group.alignfull > .wp-block-group,
+.wp-block-cover.alignfull > .wp-block-cover__inner-container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 30px;
+  padding-right: 30px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 03.15 - Maintain consistent horizontal padding for full-width sections on mobile */
+@media (max-width: 768px) {
+  .wp-block-group.alignfull > .wp-block-group,
+  .wp-block-cover.alignfull > .wp-block-cover__inner-container {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* 03.16 - Convert hero columns into grid layout on desktop */
+@media (min-width: 769px) {
+  .hero-section > .wp-block-columns {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+/* 03.17 - Ensure hero section uses full width on mobile by removing constraints */
+@media (max-width: 768px) {
+  .hero-section.is-layout-constrained {
+    max-width: 100% !important;
+  }
+
+  .hero-section.is-layout-constrained > .wp-block-group {
+    max-width: 100% !important;
+  }
+}
+
+/* 03.18 - Remove horizontal padding from constrained hero section */
+.hero-section.is-layout-constrained {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 03.19 - Apply consistent inner padding to hero section content */
+.hero-section > .wp-block-group {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 03.20 - Remove default padding from constrained header layout */
+header .is-layout-constrained {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* 03.21 - Apply consistent inner padding to header group container */
+header .wp-block-group {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 03.22 - Set hero minimum height using small viewport height units where supported */
+@supports (height: 100svh) {
+  .hero.wp-block-cover {
+    min-height: clamp(60svh, 68svh, 75svh);
+  }
+}
+
+/* 03.23 - Define next section layer with higher stacking context and white background */
+.section-next {
+  position: relative;
+  z-index: 5;
+  background: #fff;
+}
+
+/* 03.24 - Create responsive grid layout for post templates */
+.wp-block-post-template {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+}
+
+/* 03.25 - Ensure each post item stretches to full height using flex */
+.wp-block-post-template > li.wp-block-post {
+  display: flex;
+  height: 100%;
+}
+
+/* 03.26 - Structure blog cards as vertical flex containers */
+.wp-block-post-template .blog-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+/* 03.27 - Push blog excerpt to bottom of card layout */
+.wp-block-post-template .blog-card .wp-block-post-excerpt {
+  margin-top: auto;
+}
+
+/* 03.28 - Adjust post grid to two columns on tablet */
+@media (max-width: 1024px) {
+  .post-list-compact .wp-block-post-template {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 03.29 - Adjust post grid to single column on mobile */
+@media (max-width: 768px) {
+  .post-list-compact .wp-block-post-template {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 03.30 - Reverse column order on mobile for specific layouts */
+@media (max-width: 768px) {
+  .mobile-reverse-columns.wp-block-columns > .wp-block-column:first-child {
+    order: 2;
+  }
+
+  .mobile-reverse-columns.wp-block-columns > .wp-block-column:last-child {
+    order: 1;
+  }
+}
+
+/* 03.31 - Apply horizontal offset to content on desktop */
+@media (min-width: 782px) {
+  .content-offset-right {
+    transform: translateX(40px);
+  }
+}
+
+/* 03.32 - Align heading and icon horizontally with spacing */
+.heading-with-icon h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* 03.33 - Convert columns into ordered vertical list on mobile */
+@media (max-width: 768px) {
+
+  .stacked-content-list .wp-block-columns {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stacked-content-list .wp-block-columns > .wp-block-column {
+    display: contents;
+  }
+
+  .stacked-content-list .order-1 { order: 1; }
+  .stacked-content-list .order-2 { order: 2; }
+  .stacked-content-list .order-3 { order: 3; }
+  .stacked-content-list .order-4 { order: 4; }
+
+}
+
+/* 03.34 - Force full-width layout for blog content sections */
+body.single-post .entry-content > .wp-block-group {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 30px 40px;
+  box-sizing: border-box;
+}
+
+/* 03.35 - Constrain inner content width within full-width blog sections */
+body.single-post .entry-content > .wp-block-group > * {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 03.36 - Ensure hero inner content sits above background layers */
+.hero .wp-block-cover__inner-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 03.37 - Allow hero cover block to display overflowing elements */
+.hero.wp-block-cover {
+  position: relative;
+  overflow: visible;
+}
+
+/* 03.38 - Ensure cover blocks clip overflowing content by default */
+.wp-block-cover {
+  overflow: hidden;
+}
+
+/* 03.39 - Define layered visual section container with visible overflow */
+.section-visual-layered{
+position:relative;
+overflow:visible;
+}
+
+/* 03.40 - Create absolute positioned visual layer inside section */
+.section-visual-layered .section-visual-layer{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
+}
+
+/* 03.41 - Ensure main content sits above visual layer */
+.section-visual-layered h1,
+.section-visual-layered p,
+.section-visual-layered .wp-block-buttons{
+position:relative;
+z-index:2;
+}
+
+/* 03.42 - Define inner content container with relative positioning */
+.section-content-inner{
+position:relative;
+}
+
+/* 03.43 - Position header as absolute overlay across full width */
+.header-overlay-absolute {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+/* 03.44 - Define fullscreen overlay panel for modals or content overlays */
+.overlay-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+ background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* 03.45 - Style inner content container of overlay panel */
+.overlay-content-container {
+  background: var(--wp--preset--color--palette-1);
+  border-radius: 18px;
+  max-width: 900px;
+  width: 90%;
+  padding: 40px;
+}
+
+/* 03.46 - Add subtle divider line at top of header */
+.header-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* 03.47 - Create curved top visual effect for sections using pseudo-element */
+.curve-top {
+  position: relative;
+
+  height: 0;
+
+  z-index: 3;
+}
+
+/* 03.48 - Render curved gradient shape above section using clip-path */
+.curve-top::before {
+  content: "";
+  position: absolute;
+
+  top: -60px;
+  left: 0;
+  right: 0;
+  height: 200px;
+
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+
+  clip-path: ellipse(70% 100% at 50% 100%);
+}
+
+/* 03.49 - Raise section above previous content using stacking context */
+.section-overlap {
+  position: relative;
+  z-index: 5;
+}

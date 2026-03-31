@@ -1,0 +1,193 @@
+/* ==================================================
+  01- GLOBAL FIXES
+================================================== */
+
+
+/* 01.01 - Define global z-index layer system for consistent stacking order across the site */
+:root {
+  --z-base: 1;
+  --z-content: 10;
+  --z-decor: 50;
+
+  --z-header: 1000;
+  --z-overlay: 2000;
+  --z-modal: 3000;
+
+  --z-floating: 4000;
+}
+
+/* 01.02 - Apply global background gradient to the entire site (html, body, and main container) */
+html,
+body,
+#main-container {
+  background: linear-gradient(
+    90deg,
+    #1b3835 0%,
+    #244542 50%,
+    #274c48 100%
+  );
+}
+
+/* 01.03 - Improve performance and rendering of cover block background images using GPU acceleration */
+.wp-block-cover__image-background {
+  will-change: opacity, transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 01.04 - Force sticky header container to remain transparent */
+.ct-sticky-container {
+  background: transparent !important;
+}
+
+/* 01.05 - Prevent unwanted word breaking and improve multi-line heading balance across all headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+
+  /* Modern browsers – improves multi-line balance */
+  text-wrap: balance;
+}
+
+/* 01.06 - Remove default vertical margins from Gutenberg Group and Cover blocks */
+.wp-block-group,
+.wp-block-cover {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* 01.07 - Remove extra spacing at the bottom of the final block before the footer */
+main .wp-block-group:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 01.08 - Remove bottom margin from the last inner element of the final block */
+main .wp-block-group:last-child > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* 01.09 - Hide elements with the .hide-on-mobile class on mobile devices */
+@media (max-width:768px) {
+  .hide-on-mobile { display:none!important; }
+ 
+}
+
+/* 01.10 - Hide elements with the .hide-on-desktop class on desktop devices */
+@media (min-width: 782px) {
+  .hide-on-desktop {
+    display: none !important;
+  }
+}
+
+/* 01.11 - Hide Complianz consent management button on mobile devices */
+@media (max-width: 768px) {
+  .cmplz-manage-consent,
+  .cmplz-manage-consent-button {
+    display: none !important;
+  }
+}
+
+/* 01.12 - Remove column gaps and bottom margins for columns inside .no-mobile-column-gap on mobile */
+@media (max-width: 781px) {
+
+  .no-mobile-column-gap .wp-block-columns {
+    gap: 0 !important;
+  }
+
+  .no-mobile-column-gap .wp-block-column {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 01.13 - Remove vertical spacing between stacked columns in support plan CTA bullet layout on mobile */
+@media (max-width: 781px) {
+
+  .support-plan-cta-bullets .wp-block-column {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 01.14 - Force grid layouts in dark sections to a single column on mobile devices */
+@media (max-width: 781px) {
+  .section-dark .wp-block-group.is-layout-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* 01.15 - Apply consistent vertical spacing between stacked card columns on mobile */
+@media (max-width: 768px) {
+
+  /* =========================================
+     CARD STACK — FORCE EVEN SPACING
+  ========================================= */
+
+  .card-column.wp-block-column {
+    margin-bottom: 40px !important;
+  }
+
+  .card-column.wp-block-column:last-child {
+    margin-bottom: 0 !important;
+  }
+
+}
+
+/* 01.16 - Adjust header padding on mobile for better alignment and spacing */
+@media (max-width: 768px) {
+  header#header .ct-container {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+}
+
+/* 01.17 - Set default horizontal padding for header container on desktop */
+header#header .ct-container {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* 01.18 - Define responsive font size and line height for blog H1 headings */
+body.single-post h1 {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.15;
+}
+
+/* 01.19 - Define responsive font size and line height for blog H2 headings */
+body.single-post h2 {
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+/* 01.20 - Define responsive font size and line height for blog H3 headings */
+body.single-post h3 {
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  line-height: 1.25;
+}
+
+/* 01.21 - Define responsive font size and line height for blog H4 headings */
+body.single-post h4 {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  line-height: 1.3;
+}
+
+/* 01.22 - Define fixed dimensions for inline SVG logo to prevent layout shift (CLS) */
+.logo-svg-inline {
+  display: block;
+  width: 160px;
+  height: 40px;
+}
+
+/* 01.23 - Add top padding to first blog content block to offset removed theme hero */
+body.single-post .entry-content > .wp-block-group:first-of-type {
+  padding-top: 160px;
+}

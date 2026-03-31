@@ -1,0 +1,223 @@
+/* ==================================================
+  06 - HERO
+================================================== */
+
+/* 06.01 - Define hero content heading typography and enforce consistent spacing and wrapping */
+.hero-content .wp-block-heading {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+
+  /* FORCE spacing */
+  line-height: 1.22 !important;
+
+  letter-spacing: -0.02em;
+
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* 06.02 - Define global hero H1 typography across all pages */
+.hero-section h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+/* 06.03 - Configure homepage layout to vertically center hero content */
+body.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+}
+
+/* 06.04 - Structure hero content container with vertical alignment and width constraint */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 520px;
+}
+
+/* 06.05 - Define stacked mobile hero layout with spacing */
+.hero-mobile {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* 06.06 - Add spacing above hero buttons in mobile layout */
+.hero-mobile .wp-block-buttons {
+  margin-top: 30px;
+}
+
+/* 06.07 - Adjust hero content layout and width for mobile devices */
+@media (max-width: 768px) {
+  .hero-content {
+    max-width: 100% !important;
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .hero-content p {
+    max-width: 100%;
+  }
+}
+
+/* 06.08 - Define hero image panel container with clipping and layout settings */
+body.home .hero-section .hero-image,
+.hero-section .hero-image {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  clip-path: url(#hero-curve);
+}
+
+/* 06.09 - Set stacking context for hero image panel */
+.hero-section .hero-image {
+  z-index: 1;
+}
+
+/* 06.10 - Override hero image clipping and styling for mobile devices */
+@media (max-width: 768px) {
+  .hero-section .hero-image {
+    clip-path: ellipse(140% 80px at 50% 0%) !important;
+    -webkit-clip-path: ellipse(140% 80px at 50% 0%) !important;
+    overflow: hidden;
+  }
+
+  .hero-image img {
+    border-radius: 0 !important;
+  }
+}
+
+/* 06.11 - Remove default Gutenberg spacing from hero image figure container */
+body.home .hero-section .hero-image figure,
+.hero-section .hero-image figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 06.12 - Ensure hero images fully cover container with proper scaling */
+body.home .hero-section .hero-image img,
+.hero-section .hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 06.13 - Apply top border radius to hero images */
+.hero-image img {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+
+/* 06.14 - Adjust background image positioning for cover blocks on mobile */
+@media (max-width: 768px) {
+  .wp-block-cover__image-background {
+    object-position: 60% center;
+  }
+}
+
+/* 06.15 - Remove spacing and layout from Blocksy post hero elements */
+body.single-post .ct-post-title,
+body.single-post .ct-post-header,
+body.single-post .entry-header {
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+/* 06.16 - Remove spacing from all child elements within Blocksy post hero */
+body.single-post .ct-post-title *,
+body.single-post .ct-post-header * {
+  margin: 0;
+  padding: 0;
+}
+
+/* 06.17 - Hide Blocksy hero section entirely on mobile for single posts */
+@media (max-width: 768px) {
+
+  body.single-post .hero-section {
+    display: none;
+  }
+
+}
+
+/* 06.18 - Hide Blocksy hero section entirely on desktop for single posts */
+@media (min-width: 769px) {
+
+  body.single-post .hero-section {
+    display: none !important;
+  }
+
+}
+
+/* 06.19 - Add curved bottom edge visual to hero cover block */
+.hero.wp-block-cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -12px;
+  width: 100%;
+  height: 24px;
+  background: #244542;
+  border-bottom-left-radius: 50% 12px;
+  border-bottom-right-radius: 50% 12px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* 06.20 - Style separator within hero section using gradient line */
+.hero-section .wp-block-separator {
+  border: none !important;
+  height: 2px;
+  width: 100%;
+
+  background: linear-gradient(
+  to right,
+  rgba(200,162,74,0.9) 0%,
+  rgba(200,162,74,0.5) 40%,
+  rgba(200,162,74,0.15) 70%,
+  rgba(200,162,74,0) 100%
+) !important;
+
+  opacity: 0.85;
+}
+
+/* 06.21 - Position decorative rotating image element within hero */
+.hero-decorative-rotating {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* 06.22 - Apply continuous rotation animation to decorative hero image */
+.hero-decorative-rotating img {
+  width: 100%;
+  height: auto;
+  animation: decorative-rotate 60s linear infinite;
+}
+
+/* 06.23 - Define rotation animation for decorative hero element */
+@keyframes decorative-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

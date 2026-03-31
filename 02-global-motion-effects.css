@@ -1,0 +1,171 @@
+/* ==================================================
+  02 - GLOBAL MOTIONS AND EFFECTS
+================================================== */
+
+/* 02.01 - Create mobile hero image container with clipping for overlay effects */
+.hero-image-fade-mobile {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 02.02 - Add background image layer using pseudo-element for mobile hero */
+.hero-image-fade-mobile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-image: inherit;
+}
+
+/* 02.03 - Add gradient overlay layer on top of mobile hero image for fade effect */
+.hero-image-fade-mobile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    linear-gradient(to right, 
+      #244542 0%, 
+      rgba(36, 69, 66, 0.98) 30%, 
+      rgba(36, 69, 66, 0.7) 50%, 
+      rgba(36, 69, 66, 0.35) 65%, 
+      rgba(36, 69, 66, 0.1) 75%, 
+      rgba(36, 69, 66, 0) 85%
+    ),
+    linear-gradient(to bottom,
+      rgba(36, 69, 66, 0.85) 0%,
+      rgba(36, 69, 66, 0.35) 25%,
+      rgba(36, 69, 66, 0.1) 40%,
+      rgba(36, 69, 66, 0) 55%
+    );
+}
+
+/* 02.04 - Ensure all child content sits above hero image and overlay layers */
+.hero-image-fade-mobile > * {
+  position: relative;
+  z-index: 3;
+}
+
+
+/* 02.05 - Create desktop hero image container with clipping for overlay effects */
+.hero-image-fade-desktop {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 02.06 - Add background image layer using pseudo-element for desktop hero */
+.hero-image-fade-desktop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background-size: cover;
+  background-position: 75% center;
+  background-repeat: no-repeat;
+  background-image: inherit;
+}
+
+/* 02.07 - Add gradient overlay layer on top of desktop hero image for fade effect */
+.hero-image-fade-desktop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  background:
+    linear-gradient(to right, 
+      #244542 0%, 
+      rgba(36, 69, 66, 0.92) 18%, 
+      rgba(36, 69, 66, 0.75) 35%, 
+      rgba(36, 69, 66, 0.5) 50%, 
+      rgba(36, 69, 66, 0.25) 65%, 
+      rgba(36, 69, 66, 0.08) 78%, 
+      rgba(36, 69, 66, 0) 88%
+    ),
+    linear-gradient(to bottom,
+      rgba(36, 69, 66, 0.85) 0%,
+      rgba(36, 69, 66, 0.7) 20%,
+      rgba(36, 69, 66, 0.45) 40%,
+      rgba(36, 69, 66, 0.2) 60%,
+      rgba(36, 69, 66, 0.05) 75%,
+      rgba(36, 69, 66, 0) 90%
+    );
+}
+
+/* 02.08 - Ensure desktop hero inner content sits above image and overlay layers */
+.hero-image-fade-desktop .wp-block-group {
+  position: relative;
+  z-index: 3;
+}
+
+/* 02.09 - Apply transform and shadow transition to overlay cards for smooth interaction */
+.image-overlay-card {
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* 02.10 - Apply opacity transition to overlay card pseudo-element */
+.image-overlay-card::after {
+  transition: opacity 0.35s ease;
+}
+
+/* 02.11 - Apply opacity transition to hover label inside overlay cards */
+.image-overlay-card .image-hover-label {
+  transition: opacity 0.3s ease;
+}
+
+/* 02.12 - Apply transform and filter transitions to images inside overlay cards */
+.image-overlay-card .wp-block-image img {
+  transition: transform 0.6s ease, filter 0.35s ease;
+}
+
+/* 02.13 - Set initial hidden state and transition for slide-in animations */
+.animate-slide-in-left,
+.animate-slide-in-right {
+  opacity: 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.14 - Define visible state for slide-in animations */
+.animate-slide-in-left.is-visible,
+.animate-slide-in-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 02.15 - Set initial left and right offset positions for slide-in animations */
+.animate-slide-in-left { transform: translateX(-24px); }
+.animate-slide-in-right { transform: translateX(24px); }
+
+/* 02.16 - Initialize H2 elements to slide in from the left within animated sections */
+.animate-section h2 {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.17 - Initialize H3, H4, and paragraph elements to slide up within animated sections */
+.animate-section h3,
+.animate-section h4,
+.animate-section p {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* 02.18 - Define active state for scroll-triggered animations */
+.animate-section .animate-in {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* 02.19 - Apply subtle scale and border colour change on button hover for interaction feedback */
+.button-hover-scale:hover {
+  transform: scale(1.04);
+  border-color: var(--wp--preset--color--palette-3);
+}
